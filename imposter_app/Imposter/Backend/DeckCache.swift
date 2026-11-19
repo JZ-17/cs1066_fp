@@ -24,8 +24,10 @@ struct DeckCache {
 
     private let fileURL: URL?
 
-    init() {
-        let folder = FileManager.default
+    /// `folder` exists so tests can point at a temporary directory instead of
+    /// the real Application Support folder. The app always uses the default.
+    init(folder override: URL? = nil) {
+        let folder = override ?? FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask)
             .first?
             .appendingPathComponent("Imposter", isDirectory: true)
