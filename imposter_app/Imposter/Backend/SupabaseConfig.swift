@@ -17,6 +17,13 @@ enum SupabaseConfig {
     /// Project Settings > API > publishable key, starting with `sb_publishable_`.
     static let publishableKey = "sb_publishable_TxTcW5CcRNHyfKI6R_aYAA_u-3Hzzmg"
 
+    /// Where an email confirmation link comes back to.
+    ///
+    /// Registered as a URL scheme in Info.plist. It has to be on the project's
+    /// allow list too, under Authentication > URL Configuration, or Supabase
+    /// ignores it and falls back to the Site URL.
+    static let authCallback = URL(string: "edu.harvard.cs1066.imposter://auth-callback")!
+
     /// False until the key above is filled in.
     ///
     /// The app checks this before it tries to reach the network. Without it, a

@@ -9,6 +9,13 @@ struct HomeView: View {
     /// Custom decks. Loads from the cache straight away, then refreshes.
     @State private var library = DeckLibrary()
 
+    /// Who the player is. Anonymous until they add an email.
+    @State private var account = Account()
+
+    /// The one time offer to keep their decks.
+    @State private var showOffer = false
+    @State private var openingSignUp = false
+
     var body: some View {
         NavigationStack(path: $flow.path) {
                   ScrollView {
@@ -48,11 +55,16 @@ struct HomeView: View {
                                 )
                             }
                             .buttonStyle(PressableCard())
-                            MenuCard(
-                                icon: "gearshape.fill",
-                                title: "Settings",
-                                subtitle: "Players, timer, and sign-in"
-                            )
+                            NavigationLink(value: Route.profile) {
+                                MenuCardFace(
+                                    icon: "person.crop.circle.fill",
+                                    title: "Profile",
+                                    subtitle: account.isSignedUp
+                                        ? "Signed in. Log out or delete your account"
+                                        : "Save your decks, or delete your account"
+                                )
+                            }
+                            .buttonStyle(PressableCard())
                         }
                         .padding(.horizontal, 24)
                         .frame(maxWidth: 520)          // keeps iPad from stretching
@@ -78,6 +90,8 @@ struct HomeView: View {
                     DeckLibraryView(library: library)
                 case .customDeck(let id):
                     DeckDetailView(library: library, deckID: id)
+                case .profile:
+                    ProfileView(account: account)
                 case .builtInDeck(let id):
                     if let deck = Decks.all.first(where: { $0.id == id }) {
                         BuiltInDeckView(deck: deck)
@@ -87,6 +101,30 @@ struct HomeView: View {
         }
         .tint(Theme.signal)
         // Above the stack, so it covers the navigation bar too.
+        .safeAreaInset(edge: .bottom) {
+            if showOffer {
+                SignUpOffer(
+                    account: account,
+                    onOpen: {
+                        account.hasSeenOffer = true
+                        withAnimation(Theme.smooth) { showOffer = false }
+                        openingSignUp = true
+                    },
+                    onDismiss: {
+                        account.hasSeenOffer = true
+                        withAnimation(Theme.smooth) { showOffer = false }
+                    }
+                )
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .sheet(isPresented: $openingSignUp) {
+            SignUpSheet(account: account)
+        }
+        // The confirmation link reopens the app here.
+        .onOpenURL { url in
+            Task { await account.handleCallback(url) }
+        }
         .overlay {
             if let exit = flow.leaving {
                 AirlockCover(title: exit.title)
@@ -99,6 +137,13 @@ struct HomeView: View {
             withAnimation(.easeOut(duration: 0.65)) { appeared = true }
             await library.start()
             settings.setAvailableDecks(library.all)
+
+            await account.refresh()
+            // Only once, only while there is nothing keeping their decks, and
+            // only if the backend is actually switched on.
+            if SupabaseConfig.isConfigured, !account.hasSeenOffer, !account.isSignedUp {
+                withAnimation(Theme.smooth.delay(0.8)) { showOffer = true }
+            }
         }
         // Later refreshes, and anything the player makes or deletes.
         .onChange(of: library.stored) {

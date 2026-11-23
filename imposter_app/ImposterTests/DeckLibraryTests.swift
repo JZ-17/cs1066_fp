@@ -18,7 +18,9 @@ final class DeckLibraryTests: XCTestCase {
         DeckLibrary.problemWithHints(values)
     }
 
-    func testFiveRealHintsAreAccepted() {
+    func testOneToFiveRealHintsAreAccepted() {
+        XCTAssertNil(hints(["cheese"]))
+        XCTAssertNil(hints(["cheese", "oven"]))
         XCTAssertNil(hints(["cheese", "oven", "slice", "italy", "delivery"]))
     }
 
@@ -26,35 +28,51 @@ final class DeckLibraryTests: XCTestCase {
         XCTAssertNil(hints(["deep dish", "wood oven", "new york", "by the slice", "late night"]))
     }
 
-    func testTooFewHintsAreRefused() {
-        XCTAssertNotNil(hints(["a", "b", "c", "d"]))
+    /// Four is a perfectly good card now. None at all is not.
+    func testACardNeedsAtLeastOneHint() {
+        XCTAssertNil(hints(["a", "b", "c", "d"]))
         XCTAssertNotNil(hints([]))
+        XCTAssertNotNil(hints([""]))
+        XCTAssertNotNil(hints(["", "  ", "\t"]))
     }
 
-    func testTooManyHintsAreRefused() {
+    func testMoreThanFiveAreRefused() {
         XCTAssertNotNil(hints(["a", "b", "c", "d", "e", "f"]))
     }
 
-    func testAnEmptyHintIsRefused() {
-        XCTAssertNotNil(hints(["a", "", "c", "d", "e"]))
+    /// A blank box is not an error, it is an empty box. It stops counting.
+    func testBlankBoxesAreDroppedRatherThanRefused() {
+        XCTAssertNil(hints(["a", "", "c", "d", "e"]))
+        XCTAssertEqual(DeckLibrary.usableHints(["a", "", "c", "d", "e"]), ["a", "c", "d", "e"])
+    }
+
+    func testTabsAndSpacesDoNotCountAsHints() {
+        XCTAssertEqual(DeckLibrary.usableHints(["a", "   ", "\t", "\n", "b"]), ["a", "b"])
+        XCTAssertEqual(DeckLibrary.usableHints([" padded ", "x"]), ["padded", "x"])
+    }
+
+    /// Five real hints plus a blank box is still five, not six.
+    func testBlanksDoNotPushACardOverTheLimit() {
+        XCTAssertNil(hints(["a", "b", "c", "d", "e", "  "]))
+        XCTAssertNotNil(hints(["a", "b", "c", "d", "e", "f"]))
     }
 
     /// The database let a tab through once, because btrim only strips spaces.
     /// These are the cases that caught it.
-    func testWhitespaceOnlyHintsAreRefused() {
-        XCTAssertNotNil(hints(["a", "b", "   ", "d", "e"]), "spaces")
-        XCTAssertNotNil(hints(["a", "b", "\t", "d", "e"]), "tab")
-        XCTAssertNotNil(hints(["a", "b", "\n", "d", "e"]), "newline")
-        XCTAssertNotNil(hints(["a", "b", " \t \n ", "d", "e"]), "mixed")
+    func testACardOfNothingButWhitespaceIsRefused() {
+        XCTAssertNotNil(hints(["   "]), "spaces")
+        XCTAssertNotNil(hints(["\t"]), "tab")
+        XCTAssertNotNil(hints(["\n"]), "newline")
+        XCTAssertNotNil(hints([" \t \n "]), "mixed")
     }
 
-    func testTheComplaintSaysHowManyHintsThereAre() {
-        XCTAssertEqual(hints(["a", "b"]), "A card needs exactly 5 hints. This one has 2.")
+    func testTheComplaintsReadAsSentences() {
+        XCTAssertEqual(hints([]), "A card needs at least one hint.")
+        XCTAssertEqual(hints(["a", "b", "c", "d", "e", "f"]), "A card can have at most 5 hints.")
     }
 
-    func testTheComplaintCountsBlanks() {
-        XCTAssertEqual(hints(["a", "", "c", "d", "e"]), "One hint is empty.")
-        XCTAssertEqual(hints(["", "", "c", "d", "e"]), "2 hints are empty.")
+    func testTheLimitMatchesTheDatabase() {
+        XCTAssertEqual(DeckLibrary.maxHints, 5)
     }
 
     /// Every built in card has to satisfy the same rule the server enforces,
@@ -170,6 +188,28 @@ final class AvailableDecksTests: XCTestCase {
 
         for _ in 0..<50 {
             XCTAssertEqual(settings.randomDeck().id, "custom-only")
+        }
+    }
+
+    /// A deck with no words in it would hand the table the fallback card, so
+    /// it must not count towards being able to start.
+    func testAnEmptyDeckIsNotPlayable() {
+        let settings = GameSettings()
+        let empty = Deck(id: "empty", name: "Empty", symbol: "🃏", cards: [])
+        settings.setAvailableDecks([empty])
+
+        XCTAssertTrue(settings.selectedDecks.contains { $0.id == "empty" })
+        XCTAssertTrue(settings.playableDecks.isEmpty)
+        XCTAssertFalse(settings.canStart)
+    }
+
+    func testAnEmptyDeckIsNeverDrawnFrom() {
+        let settings = GameSettings()
+        let empty = Deck(id: "empty", name: "Empty", symbol: "🃏", cards: [])
+        settings.setAvailableDecks([empty, deck("has-words", cards: 3)])
+
+        for _ in 0..<100 {
+            XCTAssertEqual(settings.randomDeck().id, "has-words")
         }
     }
 

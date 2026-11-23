@@ -15,6 +15,9 @@ enum Route: Hashable {
     case library
     case customDeck(UUID)
     case builtInDeck(String)
+
+    /// Account: sign up, log out, delete.
+    case profile
 }
 
 /// Owns the navigation stack and the round in progress.

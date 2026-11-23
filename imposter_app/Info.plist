@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Only the keys that cannot be expressed as build settings live here.
+	  Everything else is still generated from INFOPLIST_KEY_* and merged in,
+	  so orientations and the launch screen stay where they were.
+
+	  This registers the URL the confirmation email comes back to. The scheme
+	  is the bundle id rather than something short like "imposter", because a
+	  custom scheme is first come first served on a device: if another app
+	  claims the same one, iOS picks a winner and it may not be us.
+	-->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>edu.harvard.cs1066.Imposter.auth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>edu.harvard.cs1066.imposter</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -9,6 +9,8 @@ struct DeckLibraryView: View {
 
     @Bindable var library: DeckLibrary
 
+    @State private var makingDeck = false
+    @State private var generating = false
     @State private var renaming: StoredDeck?
     @State private var newName = ""
     @State private var deckToDelete: StoredDeck?
@@ -25,6 +27,28 @@ struct DeckLibraryView: View {
                     .belowNavigationBar()
 
                 generateButton
+
+                Button {
+                    makingDeck = true
+                } label: {
+                    Label("New Empty Deck", systemImage: "plus")
+                        .font(Theme.label(16))
+                        .foregroundStyle(library.isAtLimit ? Theme.starlight.opacity(0.3) : Theme.signal)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .strokeBorder(
+                                    library.isAtLimit
+                                        ? Theme.starlight.opacity(0.12)
+                                        : Theme.beacon.opacity(0.55),
+                                    lineWidth: 1.4
+                                )
+                        )
+                        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .pressable()
+                .disabled(library.isAtLimit)
 
                 if !library.stored.isEmpty {
                     SectionLabel(icon: "square.stack.3d.up.fill", title: "Yours")
@@ -80,6 +104,14 @@ struct DeckLibraryView: View {
         .spaceBackButton()
         // Loads its own data if whoever pushed this screen has not. Without
         // this the view depends on a caller it cannot see.
+        .sheet(isPresented: $generating) {
+            GenerateDeckSheet(library: library) { _ in }
+        }
+        .sheet(isPresented: $makingDeck) {
+            NewDeckSheet { name, symbol in
+                Task { await run { try await library.createDeck(name: name, symbol: symbol) } }
+            }
+        }
         .task { if library.status == .idle { await library.start() } }
         .refreshable { await library.refresh() }
         .alert("Rename deck", isPresented: Binding(
@@ -128,7 +160,7 @@ struct DeckLibraryView: View {
 
     private var generateButton: some View {
         Button {
-            // The generator is not built yet.
+            generating = true
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: "wand.and.stars")
@@ -138,11 +170,14 @@ struct DeckLibraryView: View {
                         .font(Theme.label(18))
                     Text(library.isAtLimit
                          ? "You are at 50. Delete one first."
-                         : "Pick a topic and get 100 words")
+                         : "Pick a topic and get a deck of words")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
                         .opacity(0.75)
                 }
                 Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .bold))
+                    .opacity(0.5)
             }
             .foregroundStyle(Theme.deepSpace)
             .padding(.horizontal, 18)
@@ -154,19 +189,8 @@ struct DeckLibraryView: View {
             .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .pressable()
-        .disabled(true)
-        .opacity(0.55)
-        .overlay(alignment: .topTrailing) {
-            Text("SOON")
-                .font(.system(size: 10, weight: .black, design: .rounded))
-                .tracking(1)
-                .foregroundStyle(Theme.deepSpace)
-                .padding(.horizontal, 7)
-                .padding(.vertical, 3)
-                .background(Theme.warning)
-                .clipShape(Capsule())
-                .offset(x: -10, y: 10)
-        }
+        .disabled(library.isAtLimit)
+        .opacity(library.isAtLimit ? 0.5 : 1)
     }
 
     private var footer: some View {
@@ -257,3 +281,132 @@ private struct DeckRowFace: View {
 }
 
 // SectionLabel lives in GameSetupView.swift and is reused here.
+
+// MARK: - Making a deck by hand
+
+/// Name and a symbol. The words come afterwards, one at a time.
+struct NewDeckSheet: View {
+
+    let onCreate: (String, String) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var name = ""
+    @State private var symbol = "🃏"
+    @FocusState private var naming: Bool
+
+    /// A small set beats a full emoji keyboard here. The symbol only has to
+    /// tell one deck apart from another in a list.
+    private let choices = ["🃏", "🍿", "🎬", "🎵", "🌍", "🚗", "🐙", "⚽️",
+                           "🧪", "🎮", "👕", "🏰", "🌋", "🧸", "💼", "🪐"]
+
+    private var trimmed: String {
+        name.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("NAME")
+                            .font(Theme.label(12))
+                            .tracking(3)
+                            .foregroundStyle(Theme.starlight.opacity(0.5))
+
+                        TextField(
+                            "",
+                            text: $name,
+                            prompt: Text("Movie Monsters")
+                                .foregroundColor(Theme.starlight.opacity(0.3))
+                        )
+                        .font(Theme.label(17))
+                        .foregroundStyle(Theme.starlight)
+                        .tint(Theme.signal)
+                        .focused($naming)
+                        .submitLabel(.done)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 12)
+                        .background(Theme.deepSpace.opacity(naming ? 0.8 : 0.55))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(
+                                    naming ? Theme.beacon.opacity(0.9) : Theme.starlight.opacity(0.18),
+                                    lineWidth: naming ? 2 : 1
+                                )
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .animation(Theme.quick, value: naming)
+                    }
+
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("SYMBOL")
+                            .font(Theme.label(12))
+                            .tracking(3)
+                            .foregroundStyle(Theme.starlight.opacity(0.5))
+
+                        LazyVGrid(
+                            columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 8),
+                            spacing: 10
+                        ) {
+                            ForEach(choices, id: \.self) { choice in
+                                Button {
+                                    symbol = choice
+                                } label: {
+                                    Text(choice)
+                                        .font(.system(size: 22))
+                                        .frame(width: 38, height: 38)
+                                        .background(
+                                            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                                .fill(symbol == choice
+                                                      ? Theme.beacon.opacity(0.3)
+                                                      : Theme.hull.opacity(0.6))
+                                        )
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                                .strokeBorder(
+                                                    symbol == choice
+                                                        ? Theme.beacon
+                                                        : Color.clear,
+                                                    lineWidth: 1.5
+                                                )
+                                        )
+                                        .contentShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                                }
+                                .pressable(scale: 0.88)
+                            }
+                        }
+                    }
+
+                    Text("A new deck starts empty. Add words to it and it becomes playable.")
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundStyle(Theme.starlight.opacity(0.5))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(22)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+            }
+            .background { Theme.backdrop }
+            .navigationTitle("New Deck")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                        .foregroundStyle(Theme.starlight.opacity(0.7))
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Create") {
+                        onCreate(trimmed, symbol)
+                        dismiss()
+                    }
+                    .font(Theme.label(17))
+                    .foregroundStyle(trimmed.isEmpty ? Theme.starlight.opacity(0.3) : Theme.signal)
+                    .disabled(trimmed.isEmpty)
+                }
+            }
+            .onAppear { naming = true }
+        }
+    }
+}

@@ -7,6 +7,7 @@ struct DeckDetailView: View {
     let deckID: UUID
 
     @State private var editing: StoredCard?
+    @State private var addingCard = false
     @State private var cardToDelete: StoredCard?
     @State private var errorMessage: String?
 
@@ -34,6 +35,22 @@ struct DeckDetailView: View {
         .sheet(item: $editing) { card in
             CardEditorView(card: card) { edited in
                 Task { await run { try await library.updateCard(edited, in: deckID) } }
+            }
+        }
+        .sheet(isPresented: $addingCard) {
+            CardEditorView(
+                card: StoredCard(word: "", hints: [], position: 0),
+                title: "New Word"
+            ) { made in
+                Task {
+                    await run {
+                        try await library.addCard(
+                            word: made.word,
+                            hints: made.hints,
+                            to: deckID
+                        )
+                    }
+                }
             }
         }
         .confirmationDialog(
@@ -73,10 +90,30 @@ struct DeckDetailView: View {
                 }
                 .belowNavigationBar()
 
-                Text("\(deck.cards.count) words. Tap one to edit its hints.")
+                Text(deck.cards.isEmpty
+                     ? "No words yet. Add one to make this deck playable."
+                     : "\(deck.cards.count) words. Tap one to edit its hints.")
                     .font(.system(size: 14, weight: .medium, design: .rounded))
-                    .foregroundStyle(Theme.starlight.opacity(0.6))
+                    .foregroundStyle(deck.cards.isEmpty
+                                     ? Theme.warning.opacity(0.85)
+                                     : Theme.starlight.opacity(0.6))
                     .padding(.bottom, 4)
+
+                Button {
+                    addingCard = true
+                } label: {
+                    Label("Add a Word", systemImage: "plus")
+                        .font(Theme.label(16))
+                        .foregroundStyle(Theme.deepSpace)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Theme.visor)
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .glow(Theme.beacon, radius: 14, strength: 0.7)
+                        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .pressable()
+                .padding(.bottom, 4)
 
                 ForEach(deck.cards.sorted { $0.position < $1.position }) { card in
                     Button {

@@ -43,12 +43,9 @@ final class DeckLibrary {
     private let client: SupabaseClient?
 
     init() {
-        client = SupabaseConfig.isConfigured
-            ? SupabaseClient(
-                supabaseURL: SupabaseConfig.url,
-                supabaseKey: SupabaseConfig.publishableKey
-              )
-            : nil
+        // Shared, so the decks and the account are never looking at two
+        // different sessions.
+        client = Supa.client
     }
 
     // MARK: Loading
@@ -89,12 +86,14 @@ final class DeckLibrary {
         do {
             try await signInIfNeeded(client)
 
-            let summaries: [StoredDeck] = try await client
-                .from("decks")
-                .select("id,name,symbol,topic,updated_at")
-                .order("updated_at", ascending: false)
-                .execute()
-                .value
+            let summaries: [StoredDeck] = try await Net.retrying {
+                try await client
+                    .from("decks")
+                    .select("id,name,symbol,topic,updated_at")
+                    .order("updated_at", ascending: false)
+                    .execute()
+                    .value
+            }
 
             let cached = Dictionary(uniqueKeysWithValues: stored.map { ($0.id, $0) })
 
@@ -109,12 +108,14 @@ final class DeckLibrary {
 
             var cardsByDeck: [UUID: [StoredCard]] = [:]
             if !staleIDs.isEmpty {
-                let rows: [CardRow] = try await client
-                    .from("cards")
-                    .select("id,deck_id,word,hints,position")
-                    .in("deck_id", values: staleIDs.map(\.uuidString))
-                    .execute()
-                    .value
+                let rows: [CardRow] = try await Net.retrying {
+                    try await client
+                        .from("cards")
+                        .select("id,deck_id,word,hints,position")
+                        .in("deck_id", values: staleIDs.map(\.uuidString))
+                        .execute()
+                        .value
+                }
                 cardsByDeck = Dictionary(grouping: rows, by: \.deckID)
                     .mapValues { $0.map(\.asStoredCard) }
             }
@@ -217,7 +218,7 @@ final class DeckLibrary {
         let previous = stored[deckIndex].cards[cardIndex]
         var edited = card
         edited.word = word
-        edited.hints = card.hints.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        edited.hints = Self.usableHints(card.hints)
         stored[deckIndex].cards[cardIndex] = edited
 
         do {
@@ -252,18 +253,236 @@ final class DeckLibrary {
         }
     }
 
+    /// Makes an empty deck. Words are added to it afterwards.
+    ///
+    /// The id is made here rather than by Postgres so the caller can navigate
+    /// straight to the new deck without waiting to be told its name.
+    @MainActor
+    @discardableResult
+    func createDeck(name: String, symbol: String, topic: String? = nil) async throws -> UUID {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed.count <= 60 else {
+            throw WriteError.badHints("A deck name has to be 1 to 60 characters.")
+        }
+        guard !isAtLimit else {
+            throw WriteError.badHints(
+                "You have \(Self.deckLimit) decks. Delete one before making another."
+            )
+        }
+        guard let client else { throw WriteError.offline }
+
+        let session: Session
+        do {
+            try await signInIfNeeded(client)
+            session = try await client.auth.session
+        } catch {
+            throw WriteError.server(Self.describe(error))
+        }
+
+        let deck = StoredDeck(name: trimmed, symbol: symbol, topic: topic, cards: [])
+        struct DeckInsert: Encodable {
+            let id: UUID
+            let owner_id: UUID
+            let name: String
+            let symbol: String
+            let topic: String?
+        }
+
+        do {
+            try await client.from("decks").insert(
+                DeckInsert(
+                    id: deck.id,
+                    owner_id: session.user.id,
+                    name: trimmed,
+                    symbol: symbol,
+                    topic: topic
+                )
+            ).execute()
+        } catch {
+            throw WriteError.server(Self.describe(error))
+        }
+
+        stored.insert(deck, at: 0)
+        cache.save(stored)
+        return deck.id
+    }
+
+    /// How much of today's generator allowance is left.
+    ///
+    /// Read from the database rather than counted locally, because the
+    /// allowance belongs to the account and the same account can be on
+    /// another phone. A stale local count would promise a deck the server
+    /// then refuses.
+    private(set) var tokensUsedToday: Int?
+    private(set) var tokenLimit: Int?
+
+    /// 0 to 1, for a bar. Nil until the first read comes back.
+    var allowanceLeft: Double? {
+        guard let used = tokensUsedToday, let limit = tokenLimit, limit > 0 else { return nil }
+        return max(0, min(1, 1 - Double(used) / Double(limit)))
+    }
+
+    var hasAllowance: Bool { (allowanceLeft ?? 1) > 0 }
+
+    @MainActor
+    func refreshQuota() async {
+        guard let client else { return }
+        // Both of these read auth.uid(), so there has to be a session first.
+        // Without this the allowance never resolves on a screen opened before
+        // the library has loaded.
+        guard (try? await signInIfNeeded(client)) != nil else { return }
+
+        tokensUsedToday = try? await client.rpc("generations_tokens_used").execute().value as Int
+        tokenLimit = try? await client.rpc("generations_token_limit").execute().value as Int
+    }
+
+    /// Asks the server to write a deck from a topic.
+    ///
+    /// The model call happens in an Edge Function, not here, so the Gemini key
+    /// never ships inside the app. The function also enforces the daily budget,
+    /// which a check in Swift could not: the same publishable key this app
+    /// uses can be pointed at that endpoint by hand.
+    ///
+    /// Returns the new deck's id once it is saved and the list has caught up.
+    @MainActor
+    func generateDeck(prompt: String, count: Int) async throws -> UUID {
+        let trimmed = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { throw WriteError.badHints("Pick a topic first.") }
+        guard !isAtLimit else {
+            throw WriteError.badHints(
+                "You have \(Self.deckLimit) decks. Delete one before making another."
+            )
+        }
+        guard let client else { throw WriteError.offline }
+
+        struct Request: Encodable {
+            let topic: String
+            let count: Int
+        }
+        struct Reply: Decodable {
+            let deck_id: UUID?
+            let words: Int?
+            let error: String?
+        }
+
+        let reply: Reply
+        do {
+            try await signInIfNeeded(client)
+            reply = try await client.functions.invoke(
+                "generate-deck",
+                options: FunctionInvokeOptions(
+                    body: Request(topic: trimmed, count: count)
+                )
+            )
+        } catch let error as FunctionsError {
+            // The function answers a refusal with a real status code, so the
+            // body carries the sentence to show rather than a generic failure.
+            throw WriteError.server(Self.explain(error))
+        } catch {
+            throw WriteError.server(Self.describe(error))
+        }
+
+        if let complaint = reply.error { throw WriteError.server(complaint) }
+        guard let id = reply.deck_id else {
+            throw WriteError.server("The generator did not return a deck.")
+        }
+
+        // The function wrote straight to the database, so the local list has
+        // to be told. Refreshing also picks up the new allowance.
+        await refresh()
+        await refreshQuota()
+        return id
+    }
+
+    /// Pulls the message out of a non 2xx reply from the function.
+    private static func explain(_ error: FunctionsError) -> String {
+        if case .httpError(_, let data) = error,
+           let payload = try? JSONDecoder().decode([String: String].self, from: data),
+           let message = payload["error"] {
+            return message
+        }
+        return "The generator could not be reached."
+    }
+
+    /// Adds a word to a deck. Lands at the end of the running order.
+    @MainActor
+    func addCard(word: String, hints: [String], to deckID: UUID) async throws {
+        if let complaint = Self.problemWithHints(hints) {
+            throw WriteError.badHints(complaint)
+        }
+        let cleanWord = word.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanWord.isEmpty else { throw WriteError.badHints("A card needs a word.") }
+
+        guard let client else { throw WriteError.offline }
+        guard let index = stored.firstIndex(where: { $0.id == deckID }) else { return }
+
+        guard !stored[index].cards.contains(where: {
+            $0.word.caseInsensitiveCompare(cleanWord) == .orderedSame
+        }) else {
+            // The database has a unique constraint on this. Catching it here
+            // gives a sentence instead of a 409.
+            throw WriteError.badHints("\u{201C}\(cleanWord)\u{201D} is already in this deck.")
+        }
+
+        let nextPosition = (stored[index].cards.map(\.position).max() ?? -1) + 1
+        let card = StoredCard(
+            word: cleanWord,
+            hints: Self.usableHints(hints),
+            position: nextPosition
+        )
+
+        struct CardInsert: Encodable {
+            let id: UUID
+            let deck_id: UUID
+            let word: String
+            let hints: [String]
+            let position: Int
+        }
+
+        do {
+            try await client.from("cards").insert(
+                CardInsert(
+                    id: card.id,
+                    deck_id: deckID,
+                    word: card.word,
+                    hints: card.hints,
+                    position: card.position
+                )
+            ).execute()
+        } catch {
+            throw WriteError.server(Self.describe(error))
+        }
+
+        stored[index].cards.append(card)
+        cache.save(stored)
+    }
+
     /// Mirrors the valid_hints check in the database.
     ///
     /// Checking here as well is not duplication for its own sake. The database
     /// is what actually enforces it, but a 400 from Postgres is no use to a
     /// player. This turns the same rule into a sentence they can act on.
+    static let maxHints = 5
+
+    /// The hints that actually count.
+    ///
+    /// A box holding nothing, or a space, or a tab, is not a hint. It is an
+    /// empty box. Trimming here means a player can leave the ones they did not
+    /// want blank instead of being told off for them.
+    static func usableHints(_ hints: [String]) -> [String] {
+        hints
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+    }
+
+    /// Mirrors valid_hints() in the database: one to five, none of them blank.
     static func problemWithHints(_ hints: [String]) -> String? {
-        guard hints.count == 5 else {
-            return "A card needs exactly 5 hints. This one has \(hints.count)."
+        let real = usableHints(hints)
+        guard !real.isEmpty else {
+            return "A card needs at least one hint."
         }
-        let blanks = hints.filter { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-        guard blanks.isEmpty else {
-            return blanks.count == 1 ? "One hint is empty." : "\(blanks.count) hints are empty."
+        guard real.count <= maxHints else {
+            return "A card can have at most \(maxHints) hints."
         }
         return nil
     }

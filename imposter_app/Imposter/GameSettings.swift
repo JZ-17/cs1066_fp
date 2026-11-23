@@ -89,9 +89,17 @@ final class GameSettings {
         selectedDeckIDs.formIntersection(Set(decks.map(\.id)))
     }
 
+    /// Decks that could actually supply a word.
+    ///
+    /// A deck a player has just made is empty until they add a word to it.
+    /// Drawing from it would hand the table the fallback card, so empty decks
+    /// are left out of play rather than quietly breaking a round.
+    var playableDecks: [Deck] { selectedDecks.filter { !$0.cards.isEmpty } }
+
     /// Deselecting every deck is allowed, since there is a Deselect All
-    /// button. So the start button has to be able to refuse.
-    var canStart: Bool { !selectedDecks.isEmpty }
+    /// button. So the start button has to be able to refuse. An empty deck
+    /// does not count towards being able to start.
+    var canStart: Bool { !playableDecks.isEmpty }
 
     var deckSummary: String {
         let chosen = selectedDecks
@@ -122,7 +130,9 @@ final class GameSettings {
     /// The deck a round will use. Falls back to the full list rather than
     /// trapping, so a round can never crash on an empty selection.
     func randomDeck() -> Deck {
-        selectedDecks.randomElement() ?? availableDecks.first ?? Decks.all[0]
+        playableDecks.randomElement()
+            ?? availableDecks.first { !$0.cards.isEmpty }
+            ?? Decks.all[0]
     }
 
     // MARK: Mutations

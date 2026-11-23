@@ -8,6 +8,7 @@ import SwiftUI
 struct CardEditorView: View {
 
     let card: StoredCard
+    var title: String = "Edit Word"
     let onSave: (StoredCard) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -21,16 +22,24 @@ struct CardEditorView: View {
         case hint(Int)
     }
 
-    init(card: StoredCard, onSave: @escaping (StoredCard) -> Void) {
+    init(
+        card: StoredCard,
+        title: String = "Edit Word",
+        onSave: @escaping (StoredCard) -> Void
+    ) {
         self.card = card
+        self.title = title
         self.onSave = onSave
         _word = State(initialValue: card.word)
-        // Pad or trim to exactly five, so an odd row from the server still
-        // opens in a usable editor rather than crashing on an index.
-        var padded = card.hints
-        while padded.count < 5 { padded.append("") }
-        _hints = State(initialValue: Array(padded.prefix(5)))
+        // Open on whatever the card has. A new card starts with one empty
+        // box rather than five, so the screen does not look like a form that
+        // has to be filled in.
+        let existing = Array(card.hints.prefix(DeckLibrary.maxHints))
+        _hints = State(initialValue: existing.isEmpty ? [""] : existing)
     }
+
+    /// Blank boxes are not hints, so they do not count towards the total.
+    private var usable: Int { DeckLibrary.usableHints(hints).count }
 
     private var problem: String? {
         if word.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -52,18 +61,41 @@ struct CardEditorView: View {
                     )
 
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("FIVE HINTS")
-                            .font(Theme.label(12))
-                            .tracking(3)
-                            .foregroundStyle(Theme.starlight.opacity(0.5))
+                        HStack {
+                            Text("HINTS")
+                                .font(Theme.label(12))
+                                .tracking(3)
+                                .foregroundStyle(Theme.starlight.opacity(0.5))
+                            Spacer()
+                            Text("\(usable) of \(DeckLibrary.maxHints)")
+                                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                .foregroundStyle(Theme.starlight.opacity(0.4))
+                                .contentTransition(.numericText())
+                        }
 
-                        Text("One or two words each. An imposter gets one of these at random, so none of them should give the word away on its own.")
+                        Text("One or two words each. An imposter gets one of these at random, so none of them should give the word away on its own. One is enough, five is the most.")
                             .font(.system(size: 13, weight: .medium, design: .rounded))
                             .foregroundStyle(Theme.starlight.opacity(0.55))
                             .fixedSize(horizontal: false, vertical: true)
 
-                        ForEach(0..<5, id: \.self) { index in
+                        ForEach(hints.indices, id: \.self) { index in
                             hintField(index)
+                        }
+
+                        if hints.count < DeckLibrary.maxHints {
+                            Button {
+                                withAnimation(Theme.quick) {
+                                    hints.append("")
+                                    focused = .hint(hints.count - 1)
+                                }
+                            } label: {
+                                Label("Add a hint", systemImage: "plus.circle.fill")
+                                    .font(Theme.label(15))
+                                    .foregroundStyle(Theme.signal)
+                                    .padding(.vertical, 8)
+                                    .contentShape(Rectangle())
+                            }
+                            .pressable(scale: 0.96, dims: true)
                         }
                     }
 
@@ -80,6 +112,7 @@ struct CardEditorView: View {
             }
             .background { Theme.backdrop }
             .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -105,7 +138,7 @@ struct CardEditorView: View {
     private func save() {
         var edited = card
         edited.word = word.trimmingCharacters(in: .whitespacesAndNewlines)
-        edited.hints = hints.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        edited.hints = DeckLibrary.usableHints(hints)
         onSave(edited)
         dismiss()
     }
@@ -138,7 +171,25 @@ struct CardEditorView: View {
                 prompt: "hint \(index + 1)",
                 field: .hint(index)
             )
+
+            // The last remaining box stays, because a card with no hint at
+            // all is not something that can be saved anyway.
+            Button {
+                withAnimation(Theme.quick) {
+                    focused = nil
+                    hints.remove(at: index)
+                }
+            } label: {
+                Image(systemName: "minus.circle.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Theme.starlight.opacity(hints.count > 1 ? 0.45 : 0.12))
+                    .frame(width: 30, height: 30)
+                    .contentShape(Circle())
+            }
+            .pressable(scale: 0.85, dims: true)
+            .disabled(hints.count <= 1)
         }
+        .transition(.softSwap)
     }
 
     private func box(text: Binding<String>, prompt: String, field: Field) -> some View {

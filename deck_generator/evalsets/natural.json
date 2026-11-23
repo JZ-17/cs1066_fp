@@ -1,0 +1,3578 @@
+{
+ "Foods": {
+  "category": "Foods",
+  "dirty_deck": [
+   {
+    "word": "Pizza",
+    "hints": [
+     "party",
+     "friday",
+     "box",
+     "shared",
+     "round"
+    ]
+   },
+   {
+    "word": "Sushi",
+    "hints": [
+     "raw",
+     "counter",
+     "ginger",
+     "tiny",
+     "rolled"
+    ]
+   },
+   {
+    "word": "Taco",
+    "hints": [
+     "folded",
+     "salsa",
+     "street",
+     "shell",
+     "handheld"
+    ]
+   },
+   {
+    "word": "Pancake",
+    "hints": [
+     "stack",
+     "morning",
+     "flip",
+     "syrup",
+     "round"
+    ]
+   },
+   {
+    "word": "Burger",
+    "hints": [
+     "grill",
+     "stacked",
+     "drive-thru",
+     "bun",
+     "napkins"
+    ]
+   },
+   {
+    "word": "Ramen",
+    "hints": [
+     "broth",
+     "steam",
+     "late night",
+     "bowl",
+     "slurp"
+    ]
+   },
+   {
+    "word": "Ice Cream",
+    "hints": [
+     "cone",
+     "melt",
+     "summer",
+     "scoop",
+     "sprinkles"
+    ]
+   },
+   {
+    "word": "Popcorn",
+    "hints": [
+     "couch",
+     "butter",
+     "salty",
+     "loud",
+     "bucket"
+    ]
+   },
+   {
+    "word": "Spaghetti",
+    "hints": [
+     "twirl",
+     "sauce",
+     "fork",
+     "long",
+     "tangle"
+    ]
+   },
+   {
+    "word": "Pho",
+    "hints": [
+     "herbs",
+     "broth",
+     "lime",
+     "steam",
+     "bowl"
+    ]
+   },
+   {
+    "word": "Donut",
+    "hints": [
+     "hole",
+     "glaze",
+     "dozen",
+     "coffee",
+     "box"
+    ]
+   },
+   {
+    "word": "Bagel",
+    "hints": [
+     "hole",
+     "toasted",
+     "spread",
+     "new york",
+     "chewy"
+    ]
+   },
+   {
+    "word": "Croissant",
+    "hints": [
+     "flaky",
+     "paris",
+     "cafe",
+     "layers",
+     "morning"
+    ]
+   },
+   {
+    "word": "Pretzel",
+    "hints": [
+     "twist",
+     "salt",
+     "mall",
+     "knot",
+     "mustard"
+    ]
+   },
+   {
+    "word": "Waffle",
+    "hints": [
+     "grid",
+     "brunch",
+     "belgium",
+     "squares",
+     "syrup"
+    ]
+   },
+   {
+    "word": "Omelette",
+    "hints": [
+     "folded",
+     "whisk",
+     "pan",
+     "filling",
+     "morning"
+    ]
+   },
+   {
+    "word": "Steak",
+    "hints": [
+     "rare",
+     "grill",
+     "knife",
+     "sizzle",
+     "cut"
+    ]
+   },
+   {
+    "word": "Bacon",
+    "hints": [
+     "strip",
+     "pan",
+     "crisp",
+     "smell",
+     "weekend"
+    ]
+   },
+   {
+    "word": "Sausage",
+    "hints": [
+     "casing",
+     "sizzle",
+     "grill",
+     "coil",
+     "breakfast"
+    ]
+   },
+   {
+    "word": "Hot Dog",
+    "hints": [
+     "stadium",
+     "bun",
+     "cart",
+     "contest",
+     "relish"
+    ]
+   },
+   {
+    "word": "Fried Chicken",
+    "hints": [
+     "bucket",
+     "crunch",
+     "tailgate",
+     "south",
+     "bone"
+    ]
+   },
+   {
+    "word": "Curry",
+    "hints": [
+     "spice",
+     "yellow",
+     "rice",
+     "heat",
+     "takeaway"
+    ]
+   },
+   {
+    "word": "Dumpling",
+    "hints": [
+     "pleats",
+     "steam",
+     "basket",
+     "filling",
+     "stick"
+    ]
+   },
+   {
+    "word": "Burrito",
+    "hints": [
+     "wrapped",
+     "foil",
+     "roll",
+     "heavy",
+     "line"
+    ]
+   },
+   {
+    "word": "Quesadilla",
+    "hints": [
+     "folded",
+     "griddle",
+     "triangle",
+     "melt",
+     "late night"
+    ]
+   },
+   {
+    "word": "Nachos",
+    "hints": [
+     "pile",
+     "shared",
+     "stadium",
+     "scoop",
+     "drizzle"
+    ]
+   },
+   {
+    "word": "Guacamole",
+    "hints": [
+     "green",
+     "extra",
+     "mash",
+     "bowl",
+     "chips"
+    ]
+   },
+   {
+    "word": "Hummus",
+    "hints": [
+     "dip",
+     "spread",
+     "smooth",
+     "tub",
+     "pita"
+    ]
+   },
+   {
+    "word": "Falafel",
+    "hints": [
+     "fried",
+     "balls",
+     "street",
+     "pita",
+     "green"
+    ]
+   },
+   {
+    "word": "Kebab",
+    "hints": [
+     "charcoal",
+     "grill",
+     "late",
+     "rotating",
+     "stick"
+    ]
+   },
+   {
+    "word": "Gyro",
+    "hints": [
+     "rotating",
+     "pita",
+     "greek",
+     "sliced",
+     "sauce"
+    ]
+   },
+   {
+    "word": "Paella",
+    "hints": [
+     "pan",
+     "crowd",
+     "spain",
+     "rice",
+     "shared"
+    ]
+   },
+   {
+    "word": "Risotto",
+    "hints": [
+     "stirring",
+     "slow",
+     "creamy",
+     "pan",
+     "rice"
+    ]
+   },
+   {
+    "word": "Lasagna",
+    "hints": [
+     "layers",
+     "pan",
+     "potluck",
+     "baked",
+     "square"
+    ]
+   },
+   {
+    "word": "Mac and Cheese",
+    "hints": [
+     "box",
+     "orange",
+     "comfort",
+     "childhood",
+     "baked"
+    ]
+   },
+   {
+    "word": "Grilled Cheese",
+    "hints": [
+     "press",
+     "golden",
+     "diagonal",
+     "soup",
+     "simple"
+    ]
+   },
+   {
+    "word": "Pad Thai",
+    "hints": [
+     "noodle",
+     "peanut",
+     "lime",
+     "wok",
+     "street"
+    ]
+   },
+   {
+    "word": "Fried Rice",
+    "hints": [
+     "leftover",
+     "wok",
+     "day old",
+     "egg",
+     "scoop"
+    ]
+   },
+   {
+    "word": "Dim Sum",
+    "hints": [
+     "carts",
+     "sunday",
+     "small",
+     "bamboo",
+     "tea"
+    ]
+   },
+   {
+    "word": "Peking Duck",
+    "hints": [
+     "crispy",
+     "pancake",
+     "carved",
+     "feast",
+     "lacquer"
+    ]
+   },
+   {
+    "word": "Sashimi",
+    "hints": [
+     "blade",
+     "raw",
+     "slices",
+     "cold",
+     "soy"
+    ]
+   },
+   {
+    "word": "Tempura",
+    "hints": [
+     "batter",
+     "light",
+     "dip",
+     "crisp",
+     "fried"
+    ]
+   },
+   {
+    "word": "Miso Soup",
+    "hints": [
+     "cloudy",
+     "tofu",
+     "starter",
+     "warm",
+     "bowl"
+    ]
+   },
+   {
+    "word": "Udon",
+    "hints": [
+     "thick",
+     "chewy",
+     "broth",
+     "slurp",
+     "bowl"
+    ]
+   },
+   {
+    "word": "Gyoza",
+    "hints": [
+     "pan",
+     "crescent",
+     "dip",
+     "crisp",
+     "pleats"
+    ]
+   },
+   {
+    "word": "Bibimbap",
+    "hints": [
+     "stone",
+     "mixed",
+     "egg",
+     "colors",
+     "sizzle"
+    ]
+   },
+   {
+    "word": "Kimchi",
+    "hints": [
+     "fermented",
+     "jar",
+     "red",
+     "sour",
+     "side"
+    ]
+   },
+   {
+    "word": "Churros",
+    "hints": [
+     "sugar",
+     "ridged",
+     "fair",
+     "dip",
+     "stick"
+    ]
+   },
+   {
+    "word": "Flan",
+    "hints": [
+     "wobble",
+     "caramel",
+     "mold",
+     "smooth",
+     "spoon"
+    ]
+   },
+   {
+    "word": "Tiramisu",
+    "hints": [
+     "layers",
+     "coffee",
+     "dusted",
+     "spoon",
+     "italian"
+    ]
+   },
+   {
+    "word": "Cheesecake",
+    "hints": [
+     "slice",
+     "dense",
+     "berries",
+     "chill",
+     "crust"
+    ]
+   },
+   {
+    "word": "Brownie",
+    "hints": [
+     "corner",
+     "fudge",
+     "pan",
+     "square",
+     "chewy"
+    ]
+   },
+   {
+    "word": "Cookie",
+    "hints": [
+     "jar",
+     "dough",
+     "batch",
+     "crumbs",
+     "chip"
+    ]
+   },
+   {
+    "word": "Cupcake",
+    "hints": [
+     "swirl",
+     "liner",
+     "single",
+     "party",
+     "frosting"
+    ]
+   },
+   {
+    "word": "Pie",
+    "hints": [
+     "cooling",
+     "window",
+     "slice",
+     "crust",
+     "thanksgiving"
+    ]
+   },
+   {
+    "word": "Macaron",
+    "hints": [
+     "pastel",
+     "paris",
+     "shell",
+     "delicate",
+     "row"
+    ]
+   },
+   {
+    "word": "Chocolate",
+    "hints": [
+     "bar",
+     "melt",
+     "wrapper",
+     "square",
+     "gift"
+    ]
+   },
+   {
+    "word": "Gummy Bears",
+    "hints": [
+     "chewy",
+     "bag",
+     "colors",
+     "small",
+     "movie"
+    ]
+   },
+   {
+    "word": "Cotton Candy",
+    "hints": [
+     "spun",
+     "fair",
+     "pink",
+     "cloud",
+     "stick"
+    ]
+   },
+   {
+    "word": "Marshmallow",
+    "hints": [
+     "cocoa",
+     "puff",
+     "roast",
+     "white",
+     "stack"
+    ]
+   },
+   {
+    "word": "Caramel",
+    "hints": [
+     "sticky",
+     "amber",
+     "chew",
+     "drizzle",
+     "slow"
+    ]
+   },
+   {
+    "word": "Honey",
+    "hints": [
+     "jar",
+     "tea",
+     "drizzle",
+     "amber",
+     "sticky"
+    ]
+   },
+   {
+    "word": "Peanut Butter",
+    "hints": [
+     "jar",
+     "spread",
+     "sticky",
+     "spoon",
+     "lunchbox"
+    ]
+   },
+   {
+    "word": "Jam",
+    "hints": [
+     "jar",
+     "lid",
+     "spread",
+     "fruit",
+     "toast"
+    ]
+   },
+   {
+    "word": "Toast",
+    "hints": [
+     "golden",
+     "pop",
+     "butter",
+     "morning",
+     "slice"
+    ]
+   },
+   {
+    "word": "Cereal",
+    "hints": [
+     "bowl",
+     "box",
+     "cartoon",
+     "milk",
+     "morning"
+    ]
+   },
+   {
+    "word": "Oatmeal",
+    "hints": [
+     "slow",
+     "bowl",
+     "lumpy",
+     "winter",
+     "plain"
+    ]
+   },
+   {
+    "word": "Yogurt",
+    "hints": [
+     "cup",
+     "breakfast",
+     "spoon",
+     "tang",
+     "lid"
+    ]
+   },
+   {
+    "word": "Smoothie",
+    "hints": [
+     "blend",
+     "straw",
+     "loud",
+     "thick",
+     "morning"
+    ]
+   },
+   {
+    "word": "Salad",
+    "hints": [
+     "bowl",
+     "toss",
+     "side",
+     "green",
+     "dressing"
+    ]
+   },
+   {
+    "word": "Soup",
+    "hints": [
+     "spoon",
+     "warm",
+     "bowl",
+     "sick day",
+     "ladle"
+    ]
+   },
+   {
+    "word": "Sandwich",
+    "hints": [
+     "layers",
+     "cut",
+     "lunch",
+     "bag",
+     "press"
+    ]
+   },
+   {
+    "word": "Sub",
+    "hints": [
+     "long",
+     "foot",
+     "deli",
+     "stacked",
+     "wrapped"
+    ]
+   },
+   {
+    "word": "Wrap",
+    "hints": [
+     "rolled",
+     "light",
+     "lunch",
+     "tight",
+     "foil"
+    ]
+   },
+   {
+    "word": "Fries",
+    "hints": [
+     "salt",
+     "basket",
+     "side",
+     "dip",
+     "hot"
+    ]
+   },
+   {
+    "word": "Onion Rings",
+    "hints": [
+     "basket",
+     "golden",
+     "batter",
+     "side",
+     "crunch"
+    ]
+   },
+   {
+    "word": "Coleslaw",
+    "hints": [
+     "side",
+     "tub",
+     "shredded",
+     "picnic",
+     "creamy"
+    ]
+   },
+   {
+    "word": "Potato Salad",
+    "hints": [
+     "picnic",
+     "bowl",
+     "cold",
+     "chunks",
+     "tub"
+    ]
+   },
+   {
+    "word": "Corn on the Cob",
+    "hints": [
+     "rows",
+     "butter",
+     "summer",
+     "teeth",
+     "handles"
+    ]
+   },
+   {
+    "word": "Mashed Potatoes",
+    "hints": [
+     "scoop",
+     "butter",
+     "whipped",
+     "comfort",
+     "cloud"
+    ]
+   },
+   {
+    "word": "Gravy",
+    "hints": [
+     "ladle",
+     "thanksgiving",
+     "brown",
+     "pour",
+     "lumps"
+    ]
+   },
+   {
+    "word": "Stuffing",
+    "hints": [
+     "bird",
+     "november",
+     "bread",
+     "pan",
+     "herbs"
+    ]
+   },
+   {
+    "word": "Turkey",
+    "hints": [
+     "november",
+     "carve",
+     "nap",
+     "roast",
+     "big"
+    ]
+   },
+   {
+    "word": "Ham",
+    "hints": [
+     "glaze",
+     "spiral",
+     "holiday",
+     "pink",
+     "sliced"
+    ]
+   },
+   {
+    "word": "Meatloaf",
+    "hints": [
+     "pan",
+     "slab",
+     "weeknight",
+     "retro",
+     "ketchup"
+    ]
+   },
+   {
+    "word": "Chili",
+    "hints": [
+     "pot",
+     "bowl",
+     "heat",
+     "slow",
+     "beans"
+    ]
+   },
+   {
+    "word": "Stew",
+    "hints": [
+     "slow",
+     "pot",
+     "chunks",
+     "winter",
+     "thick"
+    ]
+   },
+   {
+    "word": "Pot Roast",
+    "hints": [
+     "sunday",
+     "slow",
+     "fork",
+     "oven",
+     "tender"
+    ]
+   },
+   {
+    "word": "Barbecue",
+    "hints": [
+     "smoke",
+     "slow",
+     "pit",
+     "fingers",
+     "sauce"
+    ]
+   },
+   {
+    "word": "Ribs",
+    "hints": [
+     "bones",
+     "napkins",
+     "rack",
+     "messy",
+     "sauce"
+    ]
+   },
+   {
+    "word": "Shrimp",
+    "hints": [
+     "tail",
+     "pink",
+     "peel",
+     "curl",
+     "cocktail"
+    ]
+   },
+   {
+    "word": "Lobster",
+    "hints": [
+     "bib",
+     "cracker",
+     "red",
+     "splurge",
+     "claw"
+    ]
+   },
+   {
+    "word": "Crab",
+    "hints": [
+     "legs",
+     "cracker",
+     "pick",
+     "shell",
+     "mallet"
+    ]
+   },
+   {
+    "word": "Oyster",
+    "hints": [
+     "shucked",
+     "raw",
+     "shell",
+     "lemon",
+     "ice"
+    ]
+   },
+   {
+    "word": "Salmon",
+    "hints": [
+     "pink",
+     "grill",
+     "fillet",
+     "orange",
+     "smoked"
+    ]
+   },
+   {
+    "word": "Tuna",
+    "hints": [
+     "can",
+     "flake",
+     "steak",
+     "sandwich",
+     "deep"
+    ]
+   },
+   {
+    "word": "Fish and Chips",
+    "hints": [
+     "paper",
+     "vinegar",
+     "fried",
+     "seaside",
+     "wrapped"
+    ]
+   },
+   {
+    "word": "Clam Chowder",
+    "hints": [
+     "bread bowl",
+     "white",
+     "coast",
+     "thick",
+     "spoon"
+    ]
+   },
+   {
+    "word": "Caesar Salad",
+    "hints": [
+     "crouton",
+     "tossed",
+     "anchovy",
+     "lunch",
+     "starter"
+    ]
+   },
+   {
+    "word": "Garlic Bread",
+    "hints": [
+     "foil",
+     "loaf",
+     "side",
+     "breath",
+     "warm"
+    ]
+   }
+  ],
+  "faults": [
+   {
+    "word": "Ice Cream",
+    "slot": 0,
+    "bad": "cone",
+    "replaced_with": "stick"
+   },
+   {
+    "word": "Pretzel",
+    "slot": 3,
+    "bad": "knot",
+    "replaced_with": "cart"
+   },
+   {
+    "word": "Waffle",
+    "slot": 0,
+    "bad": "grid",
+    "replaced_with": "butter"
+   },
+   {
+    "word": "Waffle",
+    "slot": 2,
+    "bad": "belgium",
+    "replaced_with": "crisp"
+   },
+   {
+    "word": "Hot Dog",
+    "slot": 3,
+    "bad": "contest",
+    "replaced_with": "grill"
+   },
+   {
+    "word": "Hot Dog",
+    "slot": 4,
+    "bad": "relish",
+    "replaced_with": "mustard"
+   },
+   {
+    "word": "Guacamole",
+    "slot": 1,
+    "bad": "extra",
+    "replaced_with": "dip"
+   },
+   {
+    "word": "Fried Rice",
+    "slot": 2,
+    "bad": "day old",
+    "replaced_with": "takeaway"
+   },
+   {
+    "word": "Peking Duck",
+    "slot": 4,
+    "bad": "lacquer",
+    "replaced_with": "glaze"
+   },
+   {
+    "word": "Bibimbap",
+    "slot": 0,
+    "bad": "stone",
+    "replaced_with": "bowl"
+   },
+   {
+    "word": "Cupcake",
+    "slot": 1,
+    "bad": "liner",
+    "replaced_with": "paper"
+   },
+   {
+    "word": "Pie",
+    "slot": 1,
+    "bad": "window",
+    "replaced_with": "oven"
+   },
+   {
+    "word": "Sub",
+    "slot": 1,
+    "bad": "foot",
+    "replaced_with": "bread"
+   },
+   {
+    "word": "Corn on the Cob",
+    "slot": 4,
+    "bad": "handles",
+    "replaced_with": "picnic"
+   },
+   {
+    "word": "Meatloaf",
+    "slot": 3,
+    "bad": "retro",
+    "replaced_with": "leftover"
+   },
+   {
+    "word": "Ribs",
+    "slot": 2,
+    "bad": "rack",
+    "replaced_with": "tailgate"
+   },
+   {
+    "word": "Shrimp",
+    "slot": 4,
+    "bad": "cocktail",
+    "replaced_with": "ice"
+   },
+   {
+    "word": "Garlic Bread",
+    "slot": 3,
+    "bad": "breath",
+    "replaced_with": "butter"
+   }
+  ],
+  "clean_hints": 482
+ },
+ "Sports": {
+  "category": "Sports",
+  "dirty_deck": [
+   {
+    "word": "Basketball",
+    "hints": [
+     "double",
+     "squeak",
+     "driveway",
+     "buzzer",
+     "court"
+    ]
+   },
+   {
+    "word": "Soccer",
+    "hints": [
+     "pitch",
+     "cards",
+     "net",
+     "stoppage",
+     "bench"
+    ]
+   },
+   {
+    "word": "Tennis",
+    "hints": [
+     "strings",
+     "grass",
+     "serve",
+     "rally",
+     "lines"
+    ]
+   },
+   {
+    "word": "Swimming",
+    "hints": [
+     "lane",
+     "goggles",
+     "laps",
+     "chlorine",
+     "dive"
+    ]
+   },
+   {
+    "word": "Golf",
+    "hints": [
+     "green",
+     "club",
+     "quiet",
+     "cart",
+     "sand"
+    ]
+   },
+   {
+    "word": "Boxing",
+    "hints": [
+     "ring",
+     "mouthguard",
+     "corner",
+     "bell",
+     "rounds"
+    ]
+   },
+   {
+    "word": "Hockey",
+    "hints": [
+     "ice",
+     "stick",
+     "period",
+     "rink",
+     "penalty"
+    ]
+   },
+   {
+    "word": "Baseball",
+    "hints": [
+     "summer",
+     "glove",
+     "innings",
+     "bases",
+     "peanuts"
+    ]
+   },
+   {
+    "word": "Football",
+    "hints": [
+     "helmet",
+     "downs",
+     "sunday",
+     "yards",
+     "tailgate"
+    ]
+   },
+   {
+    "word": "Rugby",
+    "hints": [
+     "bruises",
+     "oval",
+     "mud",
+     "anthem",
+     "posts"
+    ]
+   },
+   {
+    "word": "Cricket",
+    "hints": [
+     "pads",
+     "tea",
+     "oval",
+     "afternoon",
+     "whites"
+    ]
+   },
+   {
+    "word": "Volleyball",
+    "hints": [
+     "net",
+     "sand",
+     "set",
+     "rotation",
+     "knee pads"
+    ]
+   },
+   {
+    "word": "Badminton",
+    "hints": [
+     "backyard",
+     "light",
+     "picnic",
+     "racket",
+     "net"
+    ]
+   },
+   {
+    "word": "Table Tennis",
+    "hints": [
+     "paddle",
+     "basement",
+     "spin",
+     "garage",
+     "rally"
+    ]
+   },
+   {
+    "word": "Cycling",
+    "hints": [
+     "helmet",
+     "tour",
+     "yellow",
+     "climb",
+     "gears"
+    ]
+   },
+   {
+    "word": "Running",
+    "hints": [
+     "miles",
+     "pavement",
+     "pace",
+     "breath",
+     "wall"
+    ]
+   },
+   {
+    "word": "Marathon",
+    "hints": [
+     "wall",
+     "greece",
+     "bib",
+     "finish",
+     "miles"
+    ]
+   },
+   {
+    "word": "Sprinting",
+    "hints": [
+     "blocks",
+     "seconds",
+     "lanes",
+     "photo finish",
+     "burst"
+    ]
+   },
+   {
+    "word": "Hurdles",
+    "hints": [
+     "rhythm",
+     "clipping",
+     "lanes",
+     "timing",
+     "stride"
+    ]
+   },
+   {
+    "word": "Pole Vault",
+    "hints": [
+     "bend",
+     "bar",
+     "flex",
+     "mat",
+     "lift"
+    ]
+   },
+   {
+    "word": "High Jump",
+    "hints": [
+     "bar",
+     "height",
+     "mat",
+     "approach",
+     "clear"
+    ]
+   },
+   {
+    "word": "Long Jump",
+    "hints": [
+     "sand",
+     "board",
+     "measure",
+     "run up",
+     "leap"
+    ]
+   },
+   {
+    "word": "Shot Put",
+    "hints": [
+     "circle",
+     "glide",
+     "heavy",
+     "ring",
+     "throw"
+    ]
+   },
+   {
+    "word": "Discus",
+    "hints": [
+     "spin",
+     "circle",
+     "cage",
+     "flat",
+     "throw"
+    ]
+   },
+   {
+    "word": "Javelin",
+    "hints": [
+     "runway",
+     "arc",
+     "line",
+     "shoulder",
+     "throw"
+    ]
+   },
+   {
+    "word": "Archery",
+    "hints": [
+     "draw",
+     "quiver",
+     "target",
+     "still",
+     "release"
+    ]
+   },
+   {
+    "word": "Fencing",
+    "hints": [
+     "lunge",
+     "mask",
+     "strip",
+     "point",
+     "salute"
+    ]
+   },
+   {
+    "word": "Wrestling",
+    "hints": [
+     "mat",
+     "singlet",
+     "pin",
+     "weight",
+     "takedown"
+    ]
+   },
+   {
+    "word": "Judo",
+    "hints": [
+     "gi",
+     "throw",
+     "belt",
+     "mat",
+     "grip"
+    ]
+   },
+   {
+    "word": "Karate",
+    "hints": [
+     "belt",
+     "kata",
+     "dojo",
+     "shout",
+     "forms"
+    ]
+   },
+   {
+    "word": "Taekwondo",
+    "hints": [
+     "kick",
+     "belt",
+     "bare feet",
+     "spar",
+     "high"
+    ]
+   },
+   {
+    "word": "Kickboxing",
+    "hints": [
+     "pads",
+     "ring",
+     "shin",
+     "gloves",
+     "rounds"
+    ]
+   },
+   {
+    "word": "Sumo",
+    "hints": [
+     "ring",
+     "salt",
+     "ritual",
+     "throw",
+     "weight"
+    ]
+   },
+   {
+    "word": "MMA",
+    "hints": [
+     "cage",
+     "rounds",
+     "weigh in",
+     "tap",
+     "submission"
+    ]
+   },
+   {
+    "word": "Gymnastics",
+    "hints": [
+     "chalk",
+     "leotard",
+     "landing",
+     "score",
+     "floor"
+    ]
+   },
+   {
+    "word": "Figure Skating",
+    "hints": [
+     "spin",
+     "edge",
+     "music",
+     "blades",
+     "landing"
+    ]
+   },
+   {
+    "word": "Speed Skating",
+    "hints": [
+     "lanes",
+     "lean",
+     "oval",
+     "pack",
+     "blades"
+    ]
+   },
+   {
+    "word": "Skiing",
+    "hints": [
+     "lodge",
+     "lift",
+     "powder",
+     "slope",
+     "gates"
+    ]
+   },
+   {
+    "word": "Snowboarding",
+    "hints": [
+     "strapped",
+     "half pipe",
+     "powder",
+     "edge",
+     "goggles"
+    ]
+   },
+   {
+    "word": "Ice Climbing",
+    "hints": [
+     "axe",
+     "frozen",
+     "grip",
+     "wall",
+     "crampons"
+    ]
+   },
+   {
+    "word": "Rock Climbing",
+    "hints": [
+     "chalk",
+     "holds",
+     "rope",
+     "wall",
+     "harness"
+    ]
+   },
+   {
+    "word": "Bouldering",
+    "hints": [
+     "mat",
+     "chalk",
+     "grip",
+     "route",
+     "gym"
+    ]
+   },
+   {
+    "word": "Surfing",
+    "hints": [
+     "paddle",
+     "break",
+     "board",
+     "dawn",
+     "wax"
+    ]
+   },
+   {
+    "word": "Skateboarding",
+    "hints": [
+     "deck",
+     "grind",
+     "ledge",
+     "scrapes",
+     "curb"
+    ]
+   },
+   {
+    "word": "BMX",
+    "hints": [
+     "ramp",
+     "pegs",
+     "tricks",
+     "dirt",
+     "air"
+    ]
+   },
+   {
+    "word": "Motocross",
+    "hints": [
+     "dirt",
+     "jump",
+     "engine",
+     "goggles",
+     "track"
+    ]
+   },
+   {
+    "word": "Formula One",
+    "hints": [
+     "pit",
+     "tires",
+     "grid",
+     "lap",
+     "podium"
+    ]
+   },
+   {
+    "word": "NASCAR",
+    "hints": [
+     "oval",
+     "laps",
+     "left",
+     "pit",
+     "stock"
+    ]
+   },
+   {
+    "word": "Rally",
+    "hints": [
+     "forest",
+     "gravel",
+     "stage",
+     "timing",
+     "turns"
+    ]
+   },
+   {
+    "word": "Horse Racing",
+    "hints": [
+     "gates",
+     "hooves",
+     "silks",
+     "track",
+     "derby"
+    ]
+   },
+   {
+    "word": "Equestrian",
+    "hints": [
+     "jumps",
+     "reins",
+     "boots",
+     "arena",
+     "rider"
+    ]
+   },
+   {
+    "word": "Polo",
+    "hints": [
+     "mallet",
+     "ponies",
+     "grass",
+     "field",
+     "shirt"
+    ]
+   },
+   {
+    "word": "Rowing",
+    "hints": [
+     "eight",
+     "blisters",
+     "stroke",
+     "river",
+     "dawn"
+    ]
+   },
+   {
+    "word": "Kayaking",
+    "hints": [
+     "paddle",
+     "rapids",
+     "hull",
+     "river",
+     "roll"
+    ]
+   },
+   {
+    "word": "Canoeing",
+    "hints": [
+     "paddle",
+     "lake",
+     "kneel",
+     "shoreline",
+     "calm"
+    ]
+   },
+   {
+    "word": "Sailing",
+    "hints": [
+     "wind",
+     "tack",
+     "mast",
+     "buoy",
+     "heel"
+    ]
+   },
+   {
+    "word": "Windsurfing",
+    "hints": [
+     "board",
+     "wetsuit",
+     "harness",
+     "balance",
+     "lake"
+    ]
+   },
+   {
+    "word": "Water Polo",
+    "hints": [
+     "treading",
+     "cap",
+     "pool",
+     "net",
+     "rough"
+    ]
+   },
+   {
+    "word": "Diving",
+    "hints": [
+     "board",
+     "tuck",
+     "splash",
+     "scores",
+     "platform"
+    ]
+   },
+   {
+    "word": "Synchronized Swimming",
+    "hints": [
+     "nose clip",
+     "timing",
+     "pattern",
+     "music",
+     "pool"
+    ]
+   },
+   {
+    "word": "Triathlon",
+    "hints": [
+     "three",
+     "transition",
+     "wetsuit",
+     "stages",
+     "bike"
+    ]
+   },
+   {
+    "word": "Decathlon",
+    "hints": [
+     "all round",
+     "two days",
+     "points",
+     "stamina",
+     "track"
+    ]
+   },
+   {
+    "word": "Cross Country",
+    "hints": [
+     "mud",
+     "hills",
+     "pack",
+     "course",
+     "spikes"
+    ]
+   },
+   {
+    "word": "Race Walking",
+    "hints": [
+     "hips",
+     "stride",
+     "heel",
+     "pace",
+     "judged"
+    ]
+   },
+   {
+    "word": "Weightlifting",
+    "hints": [
+     "bar",
+     "chalk",
+     "overhead",
+     "platform",
+     "plates"
+    ]
+   },
+   {
+    "word": "Powerlifting",
+    "hints": [
+     "three",
+     "singlet",
+     "belt",
+     "total",
+     "squat"
+    ]
+   },
+   {
+    "word": "Bodybuilding",
+    "hints": [
+     "pose",
+     "tan",
+     "stage",
+     "symmetry",
+     "cut"
+    ]
+   },
+   {
+    "word": "CrossFit",
+    "hints": [
+     "barbell",
+     "timer",
+     "whiteboard",
+     "community",
+     "reps"
+    ]
+   },
+   {
+    "word": "Yoga",
+    "hints": [
+     "mat",
+     "breath",
+     "pose",
+     "quiet",
+     "barefoot"
+    ]
+   },
+   {
+    "word": "Pilates",
+    "hints": [
+     "core",
+     "studio",
+     "controlled",
+     "mat",
+     "breath"
+    ]
+   },
+   {
+    "word": "Dance",
+    "hints": [
+     "floor",
+     "routine",
+     "mirror",
+     "count",
+     "music"
+    ]
+   },
+   {
+    "word": "Ballet",
+    "hints": [
+     "barre",
+     "pointe",
+     "recital",
+     "mirror",
+     "pink"
+    ]
+   },
+   {
+    "word": "Cheerleading",
+    "hints": [
+     "pyramid",
+     "stunt",
+     "sideline",
+     "lift",
+     "chant"
+    ]
+   },
+   {
+    "word": "Bowling",
+    "hints": [
+     "lane",
+     "pins",
+     "rented",
+     "arcade",
+     "strike"
+    ]
+   },
+   {
+    "word": "Billiards",
+    "hints": [
+     "cue",
+     "felt",
+     "break",
+     "pocket",
+     "chalk"
+    ]
+   },
+   {
+    "word": "Darts",
+    "hints": [
+     "board",
+     "triple",
+     "pub",
+     "math",
+     "scoreboard"
+    ]
+   },
+   {
+    "word": "Curling",
+    "hints": [
+     "stone",
+     "canada",
+     "sheet",
+     "target",
+     "patience"
+    ]
+   },
+   {
+    "word": "Lacrosse",
+    "hints": [
+     "stick",
+     "cradle",
+     "net",
+     "field",
+     "scoop"
+    ]
+   },
+   {
+    "word": "Field Hockey",
+    "hints": [
+     "stick",
+     "turf",
+     "flat",
+     "corner",
+     "shins"
+    ]
+   },
+   {
+    "word": "Handball",
+    "hints": [
+     "court",
+     "throw",
+     "goalie",
+     "fast break",
+     "net"
+    ]
+   },
+   {
+    "word": "Squash",
+    "hints": [
+     "walls",
+     "echo",
+     "rally",
+     "court",
+     "glass"
+    ]
+   },
+   {
+    "word": "Racquetball",
+    "hints": [
+     "walls",
+     "goggles",
+     "bounce",
+     "court",
+     "rally"
+    ]
+   },
+   {
+    "word": "Ultimate Frisbee",
+    "hints": [
+     "endzone",
+     "pull",
+     "lines",
+     "pickup",
+     "park"
+    ]
+   },
+   {
+    "word": "Dodgeball",
+    "hints": [
+     "gym",
+     "lines",
+     "elimination",
+     "whistle",
+     "throw"
+    ]
+   },
+   {
+    "word": "Kickball",
+    "hints": [
+     "recess",
+     "bases",
+     "rubber",
+     "playground",
+     "gym class"
+    ]
+   },
+   {
+    "word": "Softball",
+    "hints": [
+     "park",
+     "dugout",
+     "arc",
+     "bases",
+     "pitch"
+    ]
+   },
+   {
+    "word": "Netball",
+    "hints": [
+     "schoolyard",
+     "bib",
+     "hoop",
+     "court",
+     "pass"
+    ]
+   },
+   {
+    "word": "Australian Rules",
+    "hints": [
+     "oval",
+     "melbourne",
+     "umpire",
+     "tackle",
+     "bounce"
+    ]
+   },
+   {
+    "word": "Gaelic Football",
+    "hints": [
+     "hands",
+     "posts",
+     "ireland",
+     "parish",
+     "kick"
+    ]
+   },
+   {
+    "word": "Hurling",
+    "hints": [
+     "stick",
+     "ireland",
+     "ancient",
+     "helmet",
+     "small ball"
+    ]
+   },
+   {
+    "word": "Fishing",
+    "hints": [
+     "line",
+     "patience",
+     "dawn",
+     "reel",
+     "boots"
+    ]
+   },
+   {
+    "word": "Hunting",
+    "hints": [
+     "season",
+     "blind",
+     "dawn",
+     "quiet",
+     "orange"
+    ]
+   },
+   {
+    "word": "Shooting",
+    "hints": [
+     "range",
+     "ear",
+     "steady",
+     "breath",
+     "target"
+    ]
+   },
+   {
+    "word": "Biathlon",
+    "hints": [
+     "rifle",
+     "skis",
+     "heartbeat",
+     "range",
+     "stops"
+    ]
+   },
+   {
+    "word": "Luge",
+    "hints": [
+     "sliding",
+     "ice",
+     "track",
+     "flat",
+     "speed"
+    ]
+   },
+   {
+    "word": "Bobsled",
+    "hints": [
+     "push",
+     "four",
+     "track",
+     "ice",
+     "crew"
+    ]
+   },
+   {
+    "word": "Skeleton",
+    "hints": [
+     "helmet",
+     "ice",
+     "track",
+     "sled",
+     "prone"
+    ]
+   },
+   {
+    "word": "Parkour",
+    "hints": [
+     "rooftops",
+     "vault",
+     "flow",
+     "urban",
+     "land"
+    ]
+   },
+   {
+    "word": "Esports",
+    "hints": [
+     "chair",
+     "headset",
+     "arena",
+     "stream",
+     "patch"
+    ]
+   },
+   {
+    "word": "Chess",
+    "hints": [
+     "clock",
+     "opening",
+     "park",
+     "silence",
+     "pieces"
+    ]
+   }
+  ],
+  "faults": [
+   {
+    "word": "Basketball",
+    "slot": 2,
+    "bad": "driveway",
+    "replaced_with": "gym"
+   },
+   {
+    "word": "Soccer",
+    "slot": 3,
+    "bad": "stoppage",
+    "replaced_with": "corner"
+   },
+   {
+    "word": "Golf",
+    "slot": 3,
+    "bad": "cart",
+    "replaced_with": "course"
+   },
+   {
+    "word": "Baseball",
+    "slot": 3,
+    "bad": "bases",
+    "replaced_with": "park"
+   },
+   {
+    "word": "Football",
+    "slot": 1,
+    "bad": "downs",
+    "replaced_with": "whistle"
+   },
+   {
+    "word": "Football",
+    "slot": 3,
+    "bad": "yards",
+    "replaced_with": "turf"
+   },
+   {
+    "word": "Football",
+    "slot": 4,
+    "bad": "tailgate",
+    "replaced_with": "bench"
+   },
+   {
+    "word": "Cricket",
+    "slot": 1,
+    "bad": "tea",
+    "replaced_with": "summer"
+   },
+   {
+    "word": "Volleyball",
+    "slot": 3,
+    "bad": "rotation",
+    "replaced_with": "court"
+   },
+   {
+    "word": "Badminton",
+    "slot": 2,
+    "bad": "picnic",
+    "replaced_with": "lines"
+   },
+   {
+    "word": "Table Tennis",
+    "slot": 3,
+    "bad": "garage",
+    "replaced_with": "net"
+   },
+   {
+    "word": "Cycling",
+    "slot": 1,
+    "bad": "tour",
+    "replaced_with": "pack"
+   },
+   {
+    "word": "Marathon",
+    "slot": 1,
+    "bad": "greece",
+    "replaced_with": "dawn"
+   },
+   {
+    "word": "Hurdles",
+    "slot": 1,
+    "bad": "clipping",
+    "replaced_with": "spikes"
+   },
+   {
+    "word": "Archery",
+    "slot": 1,
+    "bad": "quiver",
+    "replaced_with": "range"
+   },
+   {
+    "word": "Fencing",
+    "slot": 2,
+    "bad": "strip",
+    "replaced_with": "gloves"
+   },
+   {
+    "word": "Karate",
+    "slot": 1,
+    "bad": "kata",
+    "replaced_with": "mat"
+   },
+   {
+    "word": "Sumo",
+    "slot": 1,
+    "bad": "salt",
+    "replaced_with": "bare feet"
+   },
+   {
+    "word": "Snowboarding",
+    "slot": 0,
+    "bad": "strapped",
+    "replaced_with": "lift"
+   },
+   {
+    "word": "Ice Climbing",
+    "slot": 4,
+    "bad": "crampons",
+    "replaced_with": "boots"
+   },
+   {
+    "word": "BMX",
+    "slot": 1,
+    "bad": "pegs",
+    "replaced_with": "helmet"
+   },
+   {
+    "word": "NASCAR",
+    "slot": 2,
+    "bad": "left",
+    "replaced_with": "engine"
+   },
+   {
+    "word": "Horse Racing",
+    "slot": 2,
+    "bad": "silks",
+    "replaced_with": "boots"
+   },
+   {
+    "word": "Polo",
+    "slot": 0,
+    "bad": "mallet",
+    "replaced_with": "stick"
+   },
+   {
+    "word": "Rowing",
+    "slot": 0,
+    "bad": "eight",
+    "replaced_with": "blades"
+   },
+   {
+    "word": "Water Polo",
+    "slot": 0,
+    "bad": "treading",
+    "replaced_with": "chlorine"
+   },
+   {
+    "word": "Triathlon",
+    "slot": 1,
+    "bad": "transition",
+    "replaced_with": "dawn"
+   },
+   {
+    "word": "Decathlon",
+    "slot": 0,
+    "bad": "all round",
+    "replaced_with": "spikes"
+   },
+   {
+    "word": "Race Walking",
+    "slot": 4,
+    "bad": "judged",
+    "replaced_with": "pavement"
+   },
+   {
+    "word": "Weightlifting",
+    "slot": 2,
+    "bad": "overhead",
+    "replaced_with": "belt"
+   },
+   {
+    "word": "Powerlifting",
+    "slot": 3,
+    "bad": "total",
+    "replaced_with": "chalk"
+   },
+   {
+    "word": "Bodybuilding",
+    "slot": 3,
+    "bad": "symmetry",
+    "replaced_with": "mirror"
+   },
+   {
+    "word": "CrossFit",
+    "slot": 3,
+    "bad": "community",
+    "replaced_with": "chalk"
+   },
+   {
+    "word": "Pilates",
+    "slot": 2,
+    "bad": "controlled",
+    "replaced_with": "quiet"
+   },
+   {
+    "word": "Ballet",
+    "slot": 0,
+    "bad": "barre",
+    "replaced_with": "music"
+   },
+   {
+    "word": "Ballet",
+    "slot": 1,
+    "bad": "pointe",
+    "replaced_with": "floor"
+   },
+   {
+    "word": "Billiards",
+    "slot": 0,
+    "bad": "cue",
+    "replaced_with": "stick"
+   },
+   {
+    "word": "Darts",
+    "slot": 3,
+    "bad": "math",
+    "replaced_with": "lines"
+   },
+   {
+    "word": "Curling",
+    "slot": 2,
+    "bad": "sheet",
+    "replaced_with": "ice"
+   },
+   {
+    "word": "Kickball",
+    "slot": 4,
+    "bad": "gym class",
+    "replaced_with": "bounce"
+   },
+   {
+    "word": "Australian Rules",
+    "slot": 1,
+    "bad": "melbourne",
+    "replaced_with": "posts"
+   },
+   {
+    "word": "Gaelic Football",
+    "slot": 3,
+    "bad": "parish",
+    "replaced_with": "grass"
+   },
+   {
+    "word": "Hurling",
+    "slot": 4,
+    "bad": "small ball",
+    "replaced_with": "field"
+   },
+   {
+    "word": "Luge",
+    "slot": 0,
+    "bad": "sliding",
+    "replaced_with": "helmet"
+   },
+   {
+    "word": "Skeleton",
+    "slot": 4,
+    "bad": "prone",
+    "replaced_with": "goggles"
+   },
+   {
+    "word": "Parkour",
+    "slot": 2,
+    "bad": "flow",
+    "replaced_with": "wall"
+   },
+   {
+    "word": "Esports",
+    "slot": 4,
+    "bad": "patch",
+    "replaced_with": "scoreboard"
+   },
+   {
+    "word": "Chess",
+    "slot": 4,
+    "bad": "pieces",
+    "replaced_with": "board"
+   }
+  ],
+  "clean_hints": 452
+ },
+ "Animals": {
+  "category": "Animals",
+  "dirty_deck": [
+   {
+    "word": "Lion",
+    "hints": [
+     "golden",
+     "safari",
+     "savanna",
+     "brave",
+     "roar"
+    ]
+   },
+   {
+    "word": "Tiger",
+    "hints": [
+     "stripes",
+     "solitary",
+     "orange",
+     "jungle",
+     "cereal"
+    ]
+   },
+   {
+    "word": "Elephant",
+    "hints": [
+     "heavy",
+     "herd",
+     "grey",
+     "zoo",
+     "circus"
+    ]
+   },
+   {
+    "word": "Giraffe",
+    "hints": [
+     "leaves",
+     "spots",
+     "treetop",
+     "zoo",
+     "savanna"
+    ]
+   },
+   {
+    "word": "Zebra",
+    "hints": [
+     "stripes",
+     "herd",
+     "plains",
+     "crossing",
+     "black"
+    ]
+   },
+   {
+    "word": "Hippo",
+    "hints": [
+     "river",
+     "wide",
+     "grumpy",
+     "submerged",
+     "heavy"
+    ]
+   },
+   {
+    "word": "Rhino",
+    "hints": [
+     "horn",
+     "armor",
+     "poaching",
+     "charge",
+     "thick"
+    ]
+   },
+   {
+    "word": "Cheetah",
+    "hints": [
+     "spots",
+     "burst",
+     "slim",
+     "savanna",
+     "chase"
+    ]
+   },
+   {
+    "word": "Leopard",
+    "hints": [
+     "spots",
+     "tree",
+     "drag",
+     "stealth",
+     "night"
+    ]
+   },
+   {
+    "word": "Hyena",
+    "hints": [
+     "laugh",
+     "scrub",
+     "pack",
+     "scavenger",
+     "jaw"
+    ]
+   },
+   {
+    "word": "Wolf",
+    "hints": [
+     "pack",
+     "howl",
+     "snow",
+     "tracks",
+     "forest"
+    ]
+   },
+   {
+    "word": "Fox",
+    "hints": [
+     "red",
+     "clever",
+     "bushy",
+     "den",
+     "night"
+    ]
+   },
+   {
+    "word": "Bear",
+    "hints": [
+     "cave",
+     "winter",
+     "growl",
+     "campsite",
+     "woods"
+    ]
+   },
+   {
+    "word": "Panda",
+    "hints": [
+     "bamboo",
+     "zoo",
+     "cuddly",
+     "slow",
+     "monochrome"
+    ]
+   },
+   {
+    "word": "Koala",
+    "hints": [
+     "eucalyptus",
+     "sleepy",
+     "australia",
+     "cling",
+     "grey"
+    ]
+   },
+   {
+    "word": "Kangaroo",
+    "hints": [
+     "pouch",
+     "hop",
+     "australia",
+     "outback",
+     "tail"
+    ]
+   },
+   {
+    "word": "Sloth",
+    "hints": [
+     "slow",
+     "hanging",
+     "green",
+     "branches",
+     "nap"
+    ]
+   },
+   {
+    "word": "Monkey",
+    "hints": [
+     "swing",
+     "mischief",
+     "branches",
+     "troop",
+     "zoo"
+    ]
+   },
+   {
+    "word": "Gorilla",
+    "hints": [
+     "chest",
+     "strength",
+     "mist",
+     "jungle",
+     "troop"
+    ]
+   },
+   {
+    "word": "Chimpanzee",
+    "hints": [
+     "tools",
+     "troop",
+     "mirror",
+     "grin",
+     "forest"
+    ]
+   },
+   {
+    "word": "Orangutan",
+    "hints": [
+     "orange",
+     "borneo",
+     "swing",
+     "solitary",
+     "arms"
+    ]
+   },
+   {
+    "word": "Lemur",
+    "hints": [
+     "ring",
+     "island",
+     "eyes",
+     "leap",
+     "tail"
+    ]
+   },
+   {
+    "word": "Meerkat",
+    "hints": [
+     "sentry",
+     "upright",
+     "desert",
+     "burrow",
+     "colony"
+    ]
+   },
+   {
+    "word": "Squirrel",
+    "hints": [
+     "buried",
+     "branch",
+     "twitchy",
+     "autumn",
+     "park"
+    ]
+   },
+   {
+    "word": "Chipmunk",
+    "hints": [
+     "cheeks",
+     "stripes",
+     "small",
+     "burrow",
+     "stash"
+    ]
+   },
+   {
+    "word": "Beaver",
+    "hints": [
+     "river",
+     "teeth",
+     "wood",
+     "gnaw",
+     "canada"
+    ]
+   },
+   {
+    "word": "Otter",
+    "hints": [
+     "hands",
+     "float",
+     "playful",
+     "river",
+     "shells"
+    ]
+   },
+   {
+    "word": "Raccoon",
+    "hints": [
+     "mask",
+     "bins",
+     "night",
+     "hands",
+     "suburb"
+    ]
+   },
+   {
+    "word": "Skunk",
+    "hints": [
+     "stripe",
+     "spray",
+     "warning",
+     "night",
+     "backyard"
+    ]
+   },
+   {
+    "word": "Porcupine",
+    "hints": [
+     "quills",
+     "slow",
+     "warning",
+     "tree",
+     "spines"
+    ]
+   },
+   {
+    "word": "Hedgehog",
+    "hints": [
+     "curl",
+     "spines",
+     "garden",
+     "night",
+     "small"
+    ]
+   },
+   {
+    "word": "Rabbit",
+    "hints": [
+     "spring",
+     "hole",
+     "hop",
+     "burrow",
+     "garden"
+    ]
+   },
+   {
+    "word": "Hare",
+    "hints": [
+     "fast",
+     "fable",
+     "field",
+     "ears",
+     "lean"
+    ]
+   },
+   {
+    "word": "Mouse",
+    "hints": [
+     "crumbs",
+     "attic",
+     "small",
+     "squeak",
+     "hole"
+    ]
+   },
+   {
+    "word": "Rat",
+    "hints": [
+     "maze",
+     "sewer",
+     "smart",
+     "plague",
+     "tail"
+    ]
+   },
+   {
+    "word": "Hamster",
+    "hints": [
+     "wheel",
+     "cheeks",
+     "cage",
+     "pocket",
+     "night"
+    ]
+   },
+   {
+    "word": "Guinea Pig",
+    "hints": [
+     "pet",
+     "squeal",
+     "cage",
+     "round",
+     "hay"
+    ]
+   },
+   {
+    "word": "Ferret",
+    "hints": [
+     "long",
+     "pipe",
+     "mischief",
+     "slink",
+     "burrow"
+    ]
+   },
+   {
+    "word": "Mole",
+    "hints": [
+     "tunnel",
+     "blind",
+     "lawn",
+     "dirt",
+     "garden"
+    ]
+   },
+   {
+    "word": "Bat",
+    "hints": [
+     "cave",
+     "echo",
+     "night",
+     "dusk",
+     "wings"
+    ]
+   },
+   {
+    "word": "Owl",
+    "hints": [
+     "night",
+     "branch",
+     "silent",
+     "talons",
+     "barn"
+    ]
+   },
+   {
+    "word": "Eagle",
+    "hints": [
+     "emblem",
+     "talons",
+     "soar",
+     "nest",
+     "sharp"
+    ]
+   },
+   {
+    "word": "Hawk",
+    "hints": [
+     "circle",
+     "perch",
+     "dive",
+     "sharp",
+     "patrol"
+    ]
+   },
+   {
+    "word": "Falcon",
+    "hints": [
+     "dive",
+     "speed",
+     "hood",
+     "trained",
+     "cliffs"
+    ]
+   },
+   {
+    "word": "Vulture",
+    "hints": [
+     "circle",
+     "bald",
+     "wait",
+     "carcass",
+     "soar"
+    ]
+   },
+   {
+    "word": "Crow",
+    "hints": [
+     "black",
+     "smart",
+     "flock",
+     "tools",
+     "cornfield"
+    ]
+   },
+   {
+    "word": "Raven",
+    "hints": [
+     "black",
+     "perch",
+     "winter",
+     "omen",
+     "croak"
+    ]
+   },
+   {
+    "word": "Pigeon",
+    "hints": [
+     "city",
+     "message",
+     "bob",
+     "crumbs",
+     "ledge"
+    ]
+   },
+   {
+    "word": "Seagull",
+    "hints": [
+     "chips",
+     "pier",
+     "loud",
+     "steal",
+     "coast"
+    ]
+   },
+   {
+    "word": "Penguin",
+    "hints": [
+     "cold",
+     "waddle",
+     "colony",
+     "south",
+     "ice"
+    ]
+   },
+   {
+    "word": "Flamingo",
+    "hints": [
+     "pink",
+     "one leg",
+     "lawn",
+     "shallow",
+     "flock"
+    ]
+   },
+   {
+    "word": "Peacock",
+    "hints": [
+     "fan",
+     "display",
+     "blue",
+     "strut",
+     "show"
+    ]
+   },
+   {
+    "word": "Ostrich",
+    "hints": [
+     "sand",
+     "fast",
+     "big egg",
+     "legs",
+     "grounded"
+    ]
+   },
+   {
+    "word": "Swan",
+    "hints": [
+     "pair",
+     "neck",
+     "lake",
+     "white",
+     "grace"
+    ]
+   },
+   {
+    "word": "Duck",
+    "hints": [
+     "waddle",
+     "pond",
+     "bread",
+     "row",
+     "feathers"
+    ]
+   },
+   {
+    "word": "Goose",
+    "hints": [
+     "honk",
+     "formation",
+     "aggressive",
+     "migration",
+     "egg"
+    ]
+   },
+   {
+    "word": "Chicken",
+    "hints": [
+     "farm",
+     "coop",
+     "nuggets",
+     "peck",
+     "egg"
+    ]
+   },
+   {
+    "word": "Turkey",
+    "hints": [
+     "november",
+     "platter",
+     "roast",
+     "feast",
+     "farm"
+    ]
+   },
+   {
+    "word": "Parrot",
+    "hints": [
+     "repeat",
+     "tropical",
+     "colors",
+     "perch",
+     "cage"
+    ]
+   },
+   {
+    "word": "Hummingbird",
+    "hints": [
+     "hover",
+     "tiny",
+     "nectar",
+     "blur",
+     "feeder"
+    ]
+   },
+   {
+    "word": "Woodpecker",
+    "hints": [
+     "drum",
+     "bark",
+     "head",
+     "hollow",
+     "tree"
+    ]
+   },
+   {
+    "word": "Robin",
+    "hints": [
+     "red",
+     "spring",
+     "lawn",
+     "song",
+     "worm"
+    ]
+   },
+   {
+    "word": "Cardinal",
+    "hints": [
+     "red",
+     "snow",
+     "crest",
+     "feeder",
+     "winter"
+    ]
+   },
+   {
+    "word": "Blue Jay",
+    "hints": [
+     "loud",
+     "backyard",
+     "bold",
+     "feeder",
+     "crest"
+    ]
+   },
+   {
+    "word": "Sparrow",
+    "hints": [
+     "small",
+     "brown",
+     "flock",
+     "city",
+     "hop"
+    ]
+   },
+   {
+    "word": "Stork",
+    "hints": [
+     "bundle",
+     "legs",
+     "chimney",
+     "tall",
+     "nest"
+    ]
+   },
+   {
+    "word": "Pelican",
+    "hints": [
+     "pouch",
+     "dive",
+     "coast",
+     "beak",
+     "bulk"
+    ]
+   },
+   {
+    "word": "Albatross",
+    "hints": [
+     "glide",
+     "long flight",
+     "sea",
+     "omen",
+     "wings"
+    ]
+   },
+   {
+    "word": "Snake",
+    "hints": [
+     "shed",
+     "coil",
+     "grass",
+     "fang",
+     "hiss"
+    ]
+   },
+   {
+    "word": "Cobra",
+    "hints": [
+     "hood",
+     "basket",
+     "india",
+     "venom",
+     "rise"
+    ]
+   },
+   {
+    "word": "Python",
+    "hints": [
+     "squeeze",
+     "big",
+     "exotic",
+     "coil",
+     "jungle"
+    ]
+   },
+   {
+    "word": "Rattlesnake",
+    "hints": [
+     "tail",
+     "warning",
+     "desert",
+     "coil",
+     "sound"
+    ]
+   },
+   {
+    "word": "Crocodile",
+    "hints": [
+     "ambush",
+     "snap",
+     "river",
+     "logs",
+     "teeth"
+    ]
+   },
+   {
+    "word": "Alligator",
+    "hints": [
+     "swamp",
+     "florida",
+     "sewer",
+     "logs",
+     "jaw"
+    ]
+   },
+   {
+    "word": "Lizard",
+    "hints": [
+     "wall",
+     "sun",
+     "tail",
+     "rock",
+     "scurry"
+    ]
+   },
+   {
+    "word": "Chameleon",
+    "hints": [
+     "color",
+     "eyes",
+     "tongue",
+     "branch",
+     "slow"
+    ]
+   },
+   {
+    "word": "Gecko",
+    "hints": [
+     "sticky",
+     "wall",
+     "night",
+     "toes",
+     "climb"
+    ]
+   },
+   {
+    "word": "Iguana",
+    "hints": [
+     "green",
+     "basking",
+     "spines",
+     "tree",
+     "cold"
+    ]
+   },
+   {
+    "word": "Turtle",
+    "hints": [
+     "shell",
+     "slow",
+     "sea",
+     "beach",
+     "retreat"
+    ]
+   },
+   {
+    "word": "Tortoise",
+    "hints": [
+     "slow",
+     "fable",
+     "shell",
+     "long life",
+     "land"
+    ]
+   },
+   {
+    "word": "Frog",
+    "hints": [
+     "leap",
+     "pond",
+     "prince",
+     "green",
+     "croak"
+    ]
+   },
+   {
+    "word": "Toad",
+    "hints": [
+     "garden",
+     "dry",
+     "squat",
+     "hop",
+     "damp"
+    ]
+   },
+   {
+    "word": "Salamander",
+    "hints": [
+     "fire",
+     "damp",
+     "regrow",
+     "log",
+     "slick"
+    ]
+   },
+   {
+    "word": "Axolotl",
+    "hints": [
+     "pink",
+     "smile",
+     "regrow",
+     "aquarium",
+     "gills"
+    ]
+   },
+   {
+    "word": "Shark",
+    "hints": [
+     "fin",
+     "deep",
+     "circle",
+     "teeth",
+     "beach"
+    ]
+   },
+   {
+    "word": "Dolphin",
+    "hints": [
+     "pod",
+     "clicks",
+     "flip",
+     "smart",
+     "bow"
+    ]
+   },
+   {
+    "word": "Whale",
+    "hints": [
+     "song",
+     "spout",
+     "blue",
+     "breach",
+     "tail"
+    ]
+   },
+   {
+    "word": "Orca",
+    "hints": [
+     "pod",
+     "show",
+     "hunt",
+     "fin",
+     "patches"
+    ]
+   },
+   {
+    "word": "Seal",
+    "hints": [
+     "clap",
+     "beach",
+     "pup",
+     "bark",
+     "slick"
+    ]
+   },
+   {
+    "word": "Walrus",
+    "hints": [
+     "tusks",
+     "blubber",
+     "ice",
+     "whiskers",
+     "song"
+    ]
+   },
+   {
+    "word": "Octopus",
+    "hints": [
+     "eight",
+     "ink",
+     "escape",
+     "suction",
+     "camouflage"
+    ]
+   },
+   {
+    "word": "Squid",
+    "hints": [
+     "ink",
+     "giant",
+     "tentacles",
+     "deep",
+     "rings"
+    ]
+   },
+   {
+    "word": "Jellyfish",
+    "hints": [
+     "sting",
+     "drift",
+     "clear",
+     "tentacles",
+     "bloom"
+    ]
+   },
+   {
+    "word": "Starfish",
+    "hints": [
+     "regrow",
+     "tide pool",
+     "five",
+     "cling",
+     "rock"
+    ]
+   },
+   {
+    "word": "Seahorse",
+    "hints": [
+     "reef",
+     "curl",
+     "cling",
+     "upright",
+     "tiny"
+    ]
+   },
+   {
+    "word": "Clownfish",
+    "hints": [
+     "tank",
+     "orange",
+     "reef",
+     "stripes",
+     "pair"
+    ]
+   },
+   {
+    "word": "Pufferfish",
+    "hints": [
+     "inflate",
+     "spikes",
+     "chef",
+     "poison",
+     "round"
+    ]
+   },
+   {
+    "word": "Electric Eel",
+    "hints": [
+     "shock",
+     "murky",
+     "hidden",
+     "long",
+     "river"
+    ]
+   },
+   {
+    "word": "Camel",
+    "hints": [
+     "desert",
+     "thirst",
+     "spit",
+     "caravan",
+     "saddle"
+    ]
+   },
+   {
+    "word": "Horse",
+    "hints": [
+     "barn",
+     "leather",
+     "fence",
+     "brush",
+     "sugar"
+    ]
+   }
+  ],
+  "faults": [
+   {
+    "word": "Tiger",
+    "slot": 4,
+    "bad": "cereal",
+    "replaced_with": "zoo"
+   },
+   {
+    "word": "Zebra",
+    "slot": 3,
+    "bad": "crossing",
+    "replaced_with": "safari"
+   },
+   {
+    "word": "Rhino",
+    "slot": 0,
+    "bad": "horn",
+    "replaced_with": "grey"
+   },
+   {
+    "word": "Hyena",
+    "slot": 0,
+    "bad": "laugh",
+    "replaced_with": "night"
+   },
+   {
+    "word": "Wolf",
+    "slot": 1,
+    "bad": "howl",
+    "replaced_with": "teeth"
+   },
+   {
+    "word": "Panda",
+    "slot": 0,
+    "bad": "bamboo",
+    "replaced_with": "leaves"
+   },
+   {
+    "word": "Koala",
+    "slot": 0,
+    "bad": "eucalyptus",
+    "replaced_with": "leaves"
+   },
+   {
+    "word": "Raccoon",
+    "slot": 0,
+    "bad": "mask",
+    "replaced_with": "stripes"
+   },
+   {
+    "word": "Skunk",
+    "slot": 1,
+    "bad": "spray",
+    "replaced_with": "black"
+   },
+   {
+    "word": "Porcupine",
+    "slot": 0,
+    "bad": "quills",
+    "replaced_with": "night"
+   },
+   {
+    "word": "Rat",
+    "slot": 3,
+    "bad": "plague",
+    "replaced_with": "crumbs"
+   },
+   {
+    "word": "Hamster",
+    "slot": 0,
+    "bad": "wheel",
+    "replaced_with": "pet"
+   },
+   {
+    "word": "Crow",
+    "slot": 4,
+    "bad": "cornfield",
+    "replaced_with": "farm"
+   },
+   {
+    "word": "Flamingo",
+    "slot": 1,
+    "bad": "one leg",
+    "replaced_with": "legs"
+   },
+   {
+    "word": "Ostrich",
+    "slot": 2,
+    "bad": "big egg",
+    "replaced_with": "egg"
+   },
+   {
+    "word": "Goose",
+    "slot": 0,
+    "bad": "honk",
+    "replaced_with": "pond"
+   },
+   {
+    "word": "Chicken",
+    "slot": 2,
+    "bad": "nuggets",
+    "replaced_with": "feathers"
+   },
+   {
+    "word": "Turkey",
+    "slot": 0,
+    "bad": "november",
+    "replaced_with": "feathers"
+   },
+   {
+    "word": "Parrot",
+    "slot": 0,
+    "bad": "repeat",
+    "replaced_with": "pet"
+   },
+   {
+    "word": "Hummingbird",
+    "slot": 0,
+    "bad": "hover",
+    "replaced_with": "garden"
+   },
+   {
+    "word": "Stork",
+    "slot": 0,
+    "bad": "bundle",
+    "replaced_with": "pond"
+   },
+   {
+    "word": "Frog",
+    "slot": 2,
+    "bad": "prince",
+    "replaced_with": "damp"
+   },
+   {
+    "word": "Dolphin",
+    "slot": 4,
+    "bad": "bow",
+    "replaced_with": "show"
+   },
+   {
+    "word": "Whale",
+    "slot": 1,
+    "bad": "spout",
+    "replaced_with": "deep"
+   },
+   {
+    "word": "Seal",
+    "slot": 0,
+    "bad": "clap",
+    "replaced_with": "ice"
+   },
+   {
+    "word": "Octopus",
+    "slot": 0,
+    "bad": "eight",
+    "replaced_with": "reef"
+   }
+  ],
+  "clean_hints": 474
+ }
+}
