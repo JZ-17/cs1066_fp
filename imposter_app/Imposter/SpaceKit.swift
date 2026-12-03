@@ -377,3 +377,137 @@ extension View {
             }
     }
 }
+
+// MARK: - Saying something went wrong, in the app's own voice
+
+/// A message panel that belongs to the game rather than to iOS.
+///
+/// The system alert is grey, square cornered and lands in the middle of a
+/// dark blue ship with a typeface the app uses nowhere else. It reads as the
+/// phone interrupting the game, which is the wrong note for "that word is
+/// already in the deck".
+///
+/// Same job, same shape, nothing clever: a dimmed backdrop, a panel, one way
+/// out. It is still modal, because an error nobody reads is an error that
+/// happens twice.
+struct SpacePanel: View {
+
+    let title: String
+    let message: String
+    let tone: Tone
+    let dismiss: () -> Void
+
+    enum Tone {
+        case problem    // something failed
+        case caution    // it worked, but read this
+
+        var accent: Color {
+            switch self {
+            case .problem: Theme.alert
+            case .caution: Theme.warning
+            }
+        }
+
+        var symbol: String {
+            switch self {
+            case .problem: "exclamationmark.triangle.fill"
+            case .caution: "exclamationmark.circle.fill"
+            }
+        }
+    }
+
+    @State private var shown = false
+
+    var body: some View {
+        ZStack {
+            // Tapping away is the same as OK. An error panel has nothing to
+            // lose by being easy to get rid of.
+            Theme.deepSpace.opacity(0.82)
+                .ignoresSafeArea()
+                .onTapGesture { close() }
+
+            VStack(spacing: 18) {
+                ZStack {
+                    Circle()
+                        .fill(Theme.bloom(tone.accent, opacity: 0.35))
+                        .frame(width: 96, height: 96)
+                        .blur(radius: 10)
+                    Image(systemName: tone.symbol)
+                        .font(.system(size: 34, weight: .bold))
+                        .foregroundStyle(tone.accent)
+                        .glow(tone.accent, radius: 14, strength: 0.9)
+                }
+                .padding(.top, 4)
+
+                VStack(spacing: 9) {
+                    Text(title)
+                        .font(Theme.display(23))
+                        .foregroundStyle(Theme.starlight)
+                        .multilineTextAlignment(.center)
+
+                    Text(message)
+                        .font(.system(size: 15, weight: .medium, design: .rounded))
+                        .foregroundStyle(Theme.starlight.opacity(0.72))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Button { close() } label: {
+                    Text("OK")
+                        .font(Theme.label(17))
+                        .foregroundStyle(Theme.deepSpace)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Theme.visor)
+                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .pressable()
+            }
+            .padding(22)
+            .frame(maxWidth: 330)
+            .background(Theme.hull)
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .strokeBorder(tone.accent.opacity(0.5), lineWidth: 1.5)
+            )
+            .glow(tone.accent, radius: 26, strength: 0.45)
+            .scaleEffect(shown ? 1 : 0.88)
+            .opacity(shown ? 1 : 0)
+            .padding(.horizontal, 28)
+        }
+        .onAppear { withAnimation(Theme.bouncy) { shown = true } }
+        .sensoryFeedback(.error, trigger: shown)
+    }
+
+    private func close() {
+        withAnimation(Theme.quick) { shown = false }
+        Task {
+            try? await Task.sleep(for: .milliseconds(150))
+            dismiss()
+        }
+    }
+}
+
+extension View {
+    /// Shows a panel whenever the bound message is not nil.
+    ///
+    /// Drop in replacement for the `.alert(_:isPresented:)` pattern that was
+    /// here before, so a screen only has to change which line it calls.
+    func spacePanel(
+        _ title: String,
+        message: Binding<String?>,
+        tone: SpacePanel.Tone = .problem
+    ) -> some View {
+        overlay {
+            if let text = message.wrappedValue {
+                SpacePanel(title: title, message: text, tone: tone) {
+                    message.wrappedValue = nil
+                }
+                .transition(.opacity)
+                .zIndex(100)
+            }
+        }
+    }
+}

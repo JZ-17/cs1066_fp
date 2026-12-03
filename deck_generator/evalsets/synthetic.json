@@ -1041,7 +1041,7 @@
      "morning",
      "flip",
      "syrup",
-     "stack"
+     "round"
     ]
    },
    {
@@ -1049,9 +1049,9 @@
     "hints": [
      "grill",
      "stacked",
-     "grill",
+     "drive-thru",
      "bun",
-     "napkins"
+     "roll"
     ]
    },
    {
@@ -1060,7 +1060,7 @@
      "broth",
      "steam",
      "late night",
-     "broth",
+     "stock",
      "slurp"
     ]
    },
@@ -1110,7 +1110,7 @@
      "hole",
      "glaze",
      "dozen",
-     "coffee",
+     "icing",
      "box"
     ]
    },
@@ -1158,7 +1158,7 @@
     "word": "Omelette",
     "hints": [
      "folded",
-     "meal",
+     "whisk",
      "pan",
      "filling",
      "morning"
@@ -1217,7 +1217,7 @@
    {
     "word": "Curry",
     "hints": [
-     "currys",
+     "spice",
      "yellow",
      "rice",
      "heat",
@@ -1240,7 +1240,7 @@
      "wrapped",
      "foil",
      "roll",
-     "something you eat",
+     "heavy",
      "line"
     ]
    },
@@ -1280,7 +1280,7 @@
      "dip",
      "spread",
      "smooth",
-     "tub",
+     "edible",
      "pita"
     ]
    },
@@ -1307,7 +1307,7 @@
    {
     "word": "Gyro",
     "hints": [
-     "rotating",
+     "doner",
      "pita",
      "greek",
      "sliced",
@@ -1379,7 +1379,7 @@
     "hints": [
      "leftover",
      "wok",
-     "takeaway",
+     "tasty",
      "egg",
      "scoop"
     ]
@@ -1408,7 +1408,7 @@
     "word": "Sashimi",
     "hints": [
      "blade",
-     "served hot",
+     "raw",
      "slices",
      "cold",
      "soy"
@@ -1447,7 +1447,7 @@
    {
     "word": "Gyoza",
     "hints": [
-     "tasty",
+     "pan",
      "crescent",
      "dip",
      "crisp",
@@ -1467,7 +1467,7 @@
    {
     "word": "Kimchi",
     "hints": [
-     "kimchi",
+     "fermented",
      "jar",
      "red",
      "sour",
@@ -1480,7 +1480,7 @@
      "sugar",
      "ridged",
      "fair",
-     "dip",
+     "something you eat",
      "stick"
     ]
    },
@@ -1527,7 +1527,7 @@
    {
     "word": "Cookie",
     "hints": [
-     "jar",
+     "biscuit",
      "dough",
      "batch",
      "crumbs",
@@ -1629,7 +1629,7 @@
     "hints": [
      "jar",
      "spread",
-     "food",
+     "sticky",
      "spoon",
      "lunchbox"
     ]
@@ -1730,7 +1730,7 @@
      "long",
      "bread",
      "deli",
-     "stacked",
+     "hoagie",
      "wrapped"
     ]
    },
@@ -1740,7 +1740,7 @@
      "rolled",
      "light",
      "lunch",
-     "tight",
+     "meal",
      "foil"
     ]
    },
@@ -1781,7 +1781,7 @@
      "bowl",
      "cold",
      "chunks",
-     "potato"
+     "tub"
     ]
    },
    {
@@ -1809,7 +1809,7 @@
     "hints": [
      "ladle",
      "thanksgiving",
-     "brown",
+     "served hot",
      "pour",
      "lumps"
     ]
@@ -2012,7 +2012,8 @@
     "planted": "pepperoni",
     "replaced": "round",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Sushi",
@@ -2020,7 +2021,8 @@
     "planted": "wasabi",
     "replaced": "rolled",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Taco",
@@ -2028,7 +2030,8 @@
     "planted": "tuesday",
     "replaced": "salsa",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Spaghetti",
@@ -2036,7 +2039,8 @@
     "planted": "meatball",
     "replaced": "long",
     "rule": "points_at_one",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Popcorn",
@@ -2044,7 +2048,8 @@
     "planted": "kernel",
     "replaced": "bucket",
     "rule": "points_at_one",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Bagel",
@@ -2052,95 +2057,107 @@
     "planted": "schmear",
     "replaced": "hole",
     "rule": "points_at_one",
-    "tier": "subtle"
+    "tier": "subtle",
+    "mechanical": false
    },
    {
-    "word": "Kimchi",
+    "word": "Cookie",
     "slot": 0,
-    "planted": "kimchi",
-    "replaced": "fermented",
+    "planted": "biscuit",
+    "replaced": "jar",
     "rule": "part_of_answer",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
-    "word": "Curry",
+    "word": "Sub",
+    "slot": 3,
+    "planted": "hoagie",
+    "replaced": "stacked",
+    "rule": "part_of_answer",
+    "tier": "medium",
+    "mechanical": false
+   },
+   {
+    "word": "Gyro",
     "slot": 0,
-    "planted": "currys",
-    "replaced": "spice",
+    "planted": "doner",
+    "replaced": "rotating",
     "rule": "part_of_answer",
-    "tier": "medium"
+    "tier": "subtle",
+    "mechanical": false
    },
    {
-    "word": "Potato Salad",
-    "slot": 4,
-    "planted": "potato",
+    "word": "Hummus",
+    "slot": 3,
+    "planted": "edible",
     "replaced": "tub",
-    "rule": "part_of_answer",
-    "tier": "subtle"
-   },
-   {
-    "word": "Peanut Butter",
-    "slot": 2,
-    "planted": "food",
-    "replaced": "sticky",
     "rule": "too_general",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
-    "word": "Omelette",
-    "slot": 1,
+    "word": "Wrap",
+    "slot": 3,
     "planted": "meal",
-    "replaced": "whisk",
+    "replaced": "tight",
     "rule": "too_general",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
-    "word": "Gyoza",
-    "slot": 0,
+    "word": "Fried Rice",
+    "slot": 2,
     "planted": "tasty",
-    "replaced": "pan",
+    "replaced": "takeaway",
     "rule": "too_general",
-    "tier": "subtle"
+    "tier": "subtle",
+    "mechanical": false
    },
    {
-    "word": "Burrito",
+    "word": "Churros",
     "slot": 3,
     "planted": "something you eat",
-    "replaced": "heavy",
+    "replaced": "dip",
     "rule": "description",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
-    "word": "Sashimi",
-    "slot": 1,
+    "word": "Gravy",
+    "slot": 2,
     "planted": "served hot",
-    "replaced": "raw",
+    "replaced": "brown",
     "rule": "description",
-    "tier": "subtle"
-   },
-   {
-    "word": "Pancake",
-    "slot": 4,
-    "planted": "stack",
-    "replaced": "round",
-    "rule": "same_as_another",
-    "tier": "medium"
+    "tier": "subtle",
+    "mechanical": false
    },
    {
     "word": "Burger",
-    "slot": 2,
-    "planted": "grill",
-    "replaced": "drive-thru",
+    "slot": 4,
+    "planted": "roll",
+    "replaced": "napkins",
     "rule": "same_as_another",
-    "tier": "medium"
+    "tier": "obvious",
+    "mechanical": false
+   },
+   {
+    "word": "Donut",
+    "slot": 3,
+    "planted": "icing",
+    "replaced": "coffee",
+    "rule": "same_as_another",
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Ramen",
     "slot": 3,
-    "planted": "broth",
+    "planted": "stock",
     "replaced": "bowl",
     "rule": "same_as_another",
-    "tier": "medium"
+    "tier": "subtle",
+    "mechanical": false
    }
   ]
  },
@@ -3212,7 +3229,7 @@
    {
     "word": "Hockey",
     "hints": [
-     "hockey",
+     "ice",
      "stick",
      "period",
      "rink",
@@ -3226,7 +3243,7 @@
      "glove",
      "innings",
      "park",
-     "summer"
+     "peanuts"
     ]
    },
    {
@@ -3234,7 +3251,7 @@
     "hints": [
      "helmet",
      "whistle",
-     "helmet",
+     "sunday",
      "turf",
      "bench"
     ]
@@ -3245,7 +3262,7 @@
      "bruises",
      "oval",
      "mud",
-     "bruises",
+     "anthem",
      "posts"
     ]
    },
@@ -3282,7 +3299,7 @@
    {
     "word": "Table Tennis",
     "hints": [
-     "paddle",
+     "ping pong",
      "basement",
      "spin",
      "net",
@@ -3303,7 +3320,7 @@
     "word": "Running",
     "hints": [
      "miles",
-     "pavement",
+     "ran",
      "pace",
      "breath",
      "wall"
@@ -3313,8 +3330,8 @@
     "word": "Marathon",
     "hints": [
      "wall",
-     "game",
-     "bib",
+     "dawn",
+     "distance",
      "finish",
      "miles"
     ]
@@ -3385,7 +3402,7 @@
      "spin",
      "circle",
      "cage",
-     "played with a team",
+     "flat",
      "throw"
     ]
    },
@@ -3396,7 +3413,7 @@
      "arc",
      "line",
      "shoulder",
-     "javelin"
+     "throw"
     ]
    },
    {
@@ -3523,7 +3540,7 @@
     "word": "Skiing",
     "hints": [
      "lodge",
-     "lift",
+     "piste",
      "powder",
      "slope",
      "gates"
@@ -3573,7 +3590,7 @@
     "word": "Surfing",
     "hints": [
      "paddle",
-     "needs stamina",
+     "break",
      "board",
      "dawn",
      "wax"
@@ -3612,7 +3629,7 @@
    {
     "word": "Formula One",
     "hints": [
-     "athlete",
+     "pit",
      "tires",
      "grid",
      "lap",
@@ -3625,7 +3642,7 @@
      "oval",
      "laps",
      "engine",
-     "pit",
+     "athlete",
      "stock"
     ]
    },
@@ -3735,7 +3752,7 @@
      "board",
      "tuck",
      "splash",
-     "scores",
+     "dove",
      "platform"
     ]
    },
@@ -3794,7 +3811,7 @@
     "hints": [
      "bar",
      "chalk",
-     "sport",
+     "belt",
      "platform",
      "plates"
     ]
@@ -3885,7 +3902,7 @@
      "lane",
      "pins",
      "rented",
-     "arcade",
+     "alley",
      "strike"
     ]
    },
@@ -3893,7 +3910,7 @@
     "word": "Billiards",
     "hints": [
      "stick",
-     "felt",
+     "competition",
      "break",
      "pocket",
      "chalk"
@@ -3945,7 +3962,7 @@
      "court",
      "throw",
      "goalie",
-     "fast break",
+     "needs stamina",
      "net"
     ]
    },
@@ -3954,7 +3971,7 @@
     "hints": [
      "walls",
      "echo",
-     "rally",
+     "played with a team",
      "court",
      "glass"
     ]
@@ -3982,7 +3999,7 @@
    {
     "word": "Dodgeball",
     "hints": [
-     "dodgeballs",
+     "gym",
      "lines",
      "elimination",
      "whistle",
@@ -4075,7 +4092,7 @@
      "range",
      "ear",
      "steady",
-     "breath",
+     "shot",
      "target"
     ]
    },
@@ -4084,7 +4101,7 @@
     "hints": [
      "rifle",
      "skis",
-     "heartbeat",
+     "game",
      "range",
      "stops"
     ]
@@ -4157,7 +4174,8 @@
     "planted": "messi",
     "replaced": "bench",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Basketball",
@@ -4165,7 +4183,8 @@
     "planted": "dribble",
     "replaced": "court",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Tennis",
@@ -4173,7 +4192,8 @@
     "planted": "wimbledon",
     "replaced": "grass",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Boxing",
@@ -4181,7 +4201,8 @@
     "planted": "knockout",
     "replaced": "bell",
     "rule": "points_at_one",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Golf",
@@ -4189,7 +4210,8 @@
     "planted": "birdie",
     "replaced": "sand",
     "rule": "points_at_one",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Swimming",
@@ -4197,7 +4219,8 @@
     "planted": "butterfly",
     "replaced": "lane",
     "rule": "points_at_one",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Archery",
@@ -4205,7 +4228,8 @@
     "planted": "fletching",
     "replaced": "draw",
     "rule": "points_at_one",
-    "tier": "subtle"
+    "tier": "subtle",
+    "mechanical": false
    },
    {
     "word": "Rowing",
@@ -4213,95 +4237,116 @@
     "planted": "regatta",
     "replaced": "river",
     "rule": "points_at_one",
-    "tier": "subtle"
+    "tier": "subtle",
+    "mechanical": false
    },
    {
-    "word": "Hockey",
+    "word": "Table Tennis",
     "slot": 0,
-    "planted": "hockey",
-    "replaced": "ice",
+    "planted": "ping pong",
+    "replaced": "paddle",
     "rule": "part_of_answer",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
-    "word": "Dodgeball",
-    "slot": 0,
-    "planted": "dodgeballs",
-    "replaced": "gym",
-    "rule": "part_of_answer",
-    "tier": "medium"
-   },
-   {
-    "word": "Javelin",
-    "slot": 4,
-    "planted": "javelin",
-    "replaced": "throw",
-    "rule": "part_of_answer",
-    "tier": "subtle"
-   },
-   {
-    "word": "Weightlifting",
-    "slot": 2,
-    "planted": "sport",
-    "replaced": "belt",
-    "rule": "too_general",
-    "tier": "obvious"
-   },
-   {
-    "word": "Marathon",
+    "word": "Running",
     "slot": 1,
-    "planted": "game",
-    "replaced": "dawn",
-    "rule": "too_general",
-    "tier": "medium"
+    "planted": "ran",
+    "replaced": "pavement",
+    "rule": "part_of_answer",
+    "tier": "medium",
+    "mechanical": false
    },
    {
-    "word": "Formula One",
-    "slot": 0,
+    "word": "Diving",
+    "slot": 3,
+    "planted": "dove",
+    "replaced": "scores",
+    "rule": "part_of_answer",
+    "tier": "subtle",
+    "mechanical": false
+   },
+   {
+    "word": "Shooting",
+    "slot": 3,
+    "planted": "shot",
+    "replaced": "breath",
+    "rule": "part_of_answer",
+    "tier": "subtle",
+    "mechanical": false
+   },
+   {
+    "word": "Billiards",
+    "slot": 1,
+    "planted": "competition",
+    "replaced": "felt",
+    "rule": "too_general",
+    "tier": "obvious",
+    "mechanical": false
+   },
+   {
+    "word": "Biathlon",
+    "slot": 2,
+    "planted": "game",
+    "replaced": "heartbeat",
+    "rule": "too_general",
+    "tier": "medium",
+    "mechanical": false
+   },
+   {
+    "word": "NASCAR",
+    "slot": 3,
     "planted": "athlete",
     "replaced": "pit",
     "rule": "too_general",
-    "tier": "subtle"
+    "tier": "subtle",
+    "mechanical": false
    },
    {
-    "word": "Discus",
-    "slot": 3,
-    "planted": "played with a team",
-    "replaced": "flat",
-    "rule": "description",
-    "tier": "obvious"
-   },
-   {
-    "word": "Surfing",
-    "slot": 1,
-    "planted": "needs stamina",
-    "replaced": "break",
-    "rule": "description",
-    "tier": "subtle"
-   },
-   {
-    "word": "Baseball",
-    "slot": 4,
-    "planted": "summer",
-    "replaced": "peanuts",
-    "rule": "same_as_another",
-    "tier": "medium"
-   },
-   {
-    "word": "Football",
+    "word": "Squash",
     "slot": 2,
-    "planted": "helmet",
-    "replaced": "sunday",
-    "rule": "same_as_another",
-    "tier": "medium"
+    "planted": "played with a team",
+    "replaced": "rally",
+    "rule": "description",
+    "tier": "obvious",
+    "mechanical": false
    },
    {
-    "word": "Rugby",
+    "word": "Handball",
     "slot": 3,
-    "planted": "bruises",
-    "replaced": "anthem",
+    "planted": "needs stamina",
+    "replaced": "fast break",
+    "rule": "description",
+    "tier": "subtle",
+    "mechanical": false
+   },
+   {
+    "word": "Bowling",
+    "slot": 3,
+    "planted": "alley",
+    "replaced": "arcade",
     "rule": "same_as_another",
-    "tier": "medium"
+    "tier": "obvious",
+    "mechanical": false
+   },
+   {
+    "word": "Marathon",
+    "slot": 2,
+    "planted": "distance",
+    "replaced": "bib",
+    "rule": "same_as_another",
+    "tier": "medium",
+    "mechanical": false
+   },
+   {
+    "word": "Skiing",
+    "slot": 1,
+    "planted": "piste",
+    "replaced": "lift",
+    "rule": "same_as_another",
+    "tier": "subtle",
+    "mechanical": false
    }
   ]
  },
@@ -5317,7 +5362,7 @@
      "safari",
      "savanna",
      "brave",
-     "golden"
+     "roar"
     ]
    },
    {
@@ -5325,7 +5370,7 @@
     "hints": [
      "stripes",
      "solitary",
-     "stripes",
+     "orange",
      "jungle",
      "zoo"
     ]
@@ -5356,7 +5401,7 @@
      "stripes",
      "herd",
      "plains",
-     "stripes",
+     "safari",
      "black"
     ]
    },
@@ -5424,7 +5469,7 @@
     "word": "Fox",
     "hints": [
      "red",
-     "creature",
+     "clever",
      "bushy",
      "den",
      "night"
@@ -5435,7 +5480,7 @@
     "hints": [
      "cave",
      "winter",
-     "growl",
+     "forest",
      "campsite",
      "woods"
     ]
@@ -5483,7 +5528,7 @@
    {
     "word": "Monkey",
     "hints": [
-     "monkeys",
+     "swing",
      "mischief",
      "branches",
      "troop",
@@ -5506,7 +5551,7 @@
      "tools",
      "troop",
      "mirror",
-     "lives in the wild",
+     "grin",
      "forest"
     ]
    },
@@ -5636,7 +5681,7 @@
      "fast",
      "fable",
      "field",
-     "ears",
+     "jackrabbit",
      "lean"
     ]
    },
@@ -5644,7 +5689,7 @@
     "word": "Mouse",
     "hints": [
      "crumbs",
-     "attic",
+     "mice",
      "small",
      "squeak",
      "hole"
@@ -5674,7 +5719,7 @@
     "word": "Guinea Pig",
     "hints": [
      "pet",
-     "has four legs",
+     "squeal",
      "cage",
      "round",
      "hay"
@@ -5725,7 +5770,7 @@
     "hints": [
      "emblem",
      "talons",
-     "soar",
+     "claws",
      "nest",
      "sharp"
     ]
@@ -5733,7 +5778,7 @@
    {
     "word": "Hawk",
     "hints": [
-     "wild",
+     "circle",
      "perch",
      "dive",
      "sharp",
@@ -5753,10 +5798,10 @@
    {
     "word": "Vulture",
     "hints": [
-     "vulture",
+     "circle",
      "bald",
      "wait",
-     "carcass",
+     "wild",
      "soar"
     ]
    },
@@ -5863,7 +5908,7 @@
    {
     "word": "Goose",
     "hints": [
-     "pond",
+     "geese",
      "formation",
      "aggressive",
      "migration",
@@ -5925,7 +5970,7 @@
     "hints": [
      "red",
      "spring",
-     "animal",
+     "lawn",
      "song",
      "worm"
     ]
@@ -6024,7 +6069,7 @@
     "word": "Rattlesnake",
     "hints": [
      "tail",
-     "warning",
+     "beast",
      "desert",
      "coil",
      "sound"
@@ -6086,8 +6131,8 @@
      "green",
      "basking",
      "spines",
-     "tree",
-     "iguana"
+     "has four legs",
+     "cold"
     ]
    },
    {
@@ -6095,7 +6140,7 @@
     "hints": [
      "shell",
      "slow",
-     "sea",
+     "lives in the wild",
      "beach",
      "retreat"
     ]
@@ -6116,7 +6161,7 @@
      "leap",
      "pond",
      "damp",
-     "green",
+     "hop",
      "croak"
     ]
    },
@@ -6186,7 +6231,7 @@
      "pod",
      "show",
      "hunt",
-     "fin",
+     "killer whale",
      "patches"
     ]
    },
@@ -6216,7 +6261,7 @@
      "reef",
      "ink",
      "escape",
-     "suction",
+     "octopi",
      "camouflage"
     ]
    },
@@ -6235,7 +6280,7 @@
     "hints": [
      "sting",
      "drift",
-     "clear",
+     "creature",
      "tentacles",
      "bloom"
     ]
@@ -6318,7 +6363,8 @@
     "planted": "trunk",
     "replaced": "circus",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Giraffe",
@@ -6326,7 +6372,8 @@
     "planted": "neck",
     "replaced": "savanna",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Penguin",
@@ -6334,7 +6381,8 @@
     "planted": "tuxedo",
     "replaced": "waddle",
     "rule": "points_at_one",
-    "tier": "obvious"
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Camel",
@@ -6342,7 +6390,8 @@
     "planted": "hump",
     "replaced": "caravan",
     "rule": "points_at_one",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Owl",
@@ -6350,7 +6399,8 @@
     "planted": "hoot",
     "replaced": "barn",
     "rule": "points_at_one",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Bat",
@@ -6358,7 +6408,8 @@
     "planted": "echolocation",
     "replaced": "cave",
     "rule": "points_at_one",
-    "tier": "medium"
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Chameleon",
@@ -6366,95 +6417,125 @@
     "planted": "colour change",
     "replaced": "color",
     "rule": "points_at_one",
-    "tier": "subtle"
+    "tier": "subtle",
+    "mechanical": false
+   },
+   {
+    "word": "Orca",
+    "slot": 3,
+    "planted": "killer whale",
+    "replaced": "fin",
+    "rule": "part_of_answer",
+    "tier": "obvious",
+    "mechanical": false
+   },
+   {
+    "word": "Goose",
+    "slot": 0,
+    "planted": "geese",
+    "replaced": "pond",
+    "rule": "part_of_answer",
+    "tier": "medium",
+    "mechanical": false
+   },
+   {
+    "word": "Mouse",
+    "slot": 1,
+    "planted": "mice",
+    "replaced": "attic",
+    "rule": "part_of_answer",
+    "tier": "medium",
+    "mechanical": false
+   },
+   {
+    "word": "Octopus",
+    "slot": 3,
+    "planted": "octopi",
+    "replaced": "suction",
+    "rule": "part_of_answer",
+    "tier": "subtle",
+    "mechanical": false
+   },
+   {
+    "word": "Hare",
+    "slot": 3,
+    "planted": "jackrabbit",
+    "replaced": "ears",
+    "rule": "part_of_answer",
+    "tier": "subtle",
+    "mechanical": false
+   },
+   {
+    "word": "Rattlesnake",
+    "slot": 1,
+    "planted": "beast",
+    "replaced": "warning",
+    "rule": "too_general",
+    "tier": "obvious",
+    "mechanical": false
+   },
+   {
+    "word": "Jellyfish",
+    "slot": 2,
+    "planted": "creature",
+    "replaced": "clear",
+    "rule": "too_general",
+    "tier": "medium",
+    "mechanical": false
    },
    {
     "word": "Vulture",
-    "slot": 0,
-    "planted": "vulture",
-    "replaced": "circle",
-    "rule": "part_of_answer",
-    "tier": "obvious"
+    "slot": 3,
+    "planted": "wild",
+    "replaced": "carcass",
+    "rule": "too_general",
+    "tier": "subtle",
+    "mechanical": false
    },
    {
-    "word": "Monkey",
-    "slot": 0,
-    "planted": "monkeys",
-    "replaced": "swing",
-    "rule": "part_of_answer",
-    "tier": "medium"
+    "word": "Turtle",
+    "slot": 2,
+    "planted": "lives in the wild",
+    "replaced": "sea",
+    "rule": "description",
+    "tier": "obvious",
+    "mechanical": false
    },
    {
     "word": "Iguana",
-    "slot": 4,
-    "planted": "iguana",
-    "replaced": "cold",
-    "rule": "part_of_answer",
-    "tier": "subtle"
-   },
-   {
-    "word": "Robin",
-    "slot": 2,
-    "planted": "animal",
-    "replaced": "lawn",
-    "rule": "too_general",
-    "tier": "obvious"
-   },
-   {
-    "word": "Fox",
-    "slot": 1,
-    "planted": "creature",
-    "replaced": "clever",
-    "rule": "too_general",
-    "tier": "medium"
-   },
-   {
-    "word": "Hawk",
-    "slot": 0,
-    "planted": "wild",
-    "replaced": "circle",
-    "rule": "too_general",
-    "tier": "subtle"
-   },
-   {
-    "word": "Chimpanzee",
     "slot": 3,
-    "planted": "lives in the wild",
-    "replaced": "grin",
-    "rule": "description",
-    "tier": "obvious"
-   },
-   {
-    "word": "Guinea Pig",
-    "slot": 1,
     "planted": "has four legs",
-    "replaced": "squeal",
+    "replaced": "tree",
     "rule": "description",
-    "tier": "subtle"
+    "tier": "subtle",
+    "mechanical": false
    },
    {
-    "word": "Lion",
-    "slot": 4,
-    "planted": "golden",
-    "replaced": "roar",
-    "rule": "same_as_another",
-    "tier": "medium"
-   },
-   {
-    "word": "Tiger",
-    "slot": 2,
-    "planted": "stripes",
-    "replaced": "orange",
-    "rule": "same_as_another",
-    "tier": "medium"
-   },
-   {
-    "word": "Zebra",
+    "word": "Frog",
     "slot": 3,
-    "planted": "stripes",
-    "replaced": "safari",
+    "planted": "hop",
+    "replaced": "green",
     "rule": "same_as_another",
-    "tier": "medium"
+    "tier": "obvious",
+    "mechanical": false
+   },
+   {
+    "word": "Bear",
+    "slot": 2,
+    "planted": "forest",
+    "replaced": "growl",
+    "rule": "same_as_another",
+    "tier": "medium",
+    "mechanical": false
+   },
+   {
+    "word": "Eagle",
+    "slot": 2,
+    "planted": "claws",
+    "replaced": "soar",
+    "rule": "same_as_another",
+    "tier": "subtle",
+    "mechanical": false
    }
   ]
  }

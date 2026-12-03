@@ -18,6 +18,11 @@ Both report recall AND false positives, because recall alone is gamed by
 rewriting everything. A pass that replaces all 500 hints scores 100% and is
 worthless, which is why the clean run matters as much as the dirty one.
 
+The headline is JUDGEMENT recall, not plain recall. The pipeline runs build,
+then repair, then clean_deck, so any fault the string filters catch is gone
+whether the model noticed it or not. Counting those rewards the model for
+work the filters are doing. They are reported on their own line instead.
+
     export GEMINI_API_KEY=...
     python3 eval_repair.py                      # natural, all three decks
     python3 eval_repair.py --set synthetic
@@ -86,7 +91,24 @@ def repair(client, deck):
             time.sleep(2 * (attempt + 1))
 
 
-def score(changes, faults, deck):
+def handled_by_the_filters(hint, word, banned, card_hints):
+    """Would clean_deck remove this hint on its own, with no model involved?
+
+    These still count as faults, they are just not the model's to catch. The
+    filters run after the repair pass, so the player never sees them either
+    way, and crediting the model for them inflates recall.
+    """
+    if not hint.strip():
+        return True
+    if gen.stem(hint) in banned:
+        return True
+    if gen.echoes_word(hint, word):
+        return True
+    others = [h for h in card_hints if h.lower() != hint.lower()]
+    return gen.stem(hint) in {gen.stem(h) for h in others}
+
+
+def score(changes, faults, deck, category):
     """Recall over the known faults, false positives over everything else."""
     replaced = {(c.get("word", ""), (c.get("old") or "").lower()) for c in changes}
 
@@ -97,10 +119,16 @@ def score(changes, faults, deck):
     caught = planted & replaced
     wrong = good & replaced
 
+    banned = gen.banned_from_topic(category)
+    hints_for = {c["word"]: c["hints"] for c in deck}
+
     by_tier = defaultdict(lambda: [0, 0])
     by_rule = defaultdict(lambda: [0, 0])
+    judged = [0, 0]      # caught, total, among faults only judgement can catch
+    mechanical = [0, 0]
     for f in faults:
-        key = (f["word"], (f.get("planted") or f.get("bad")).lower())
+        bad = (f.get("planted") or f.get("bad"))
+        key = (f["word"], bad.lower())
         hit = 1 if key in replaced else 0
         tier = f.get("tier", "natural")
         rule = f.get("rule", "unknown")
@@ -109,8 +137,17 @@ def score(changes, faults, deck):
         by_rule[rule][0] += hit
         by_rule[rule][1] += 1
 
+        bucket = mechanical if handled_by_the_filters(
+            bad, f["word"], banned, hints_for.get(f["word"], [])
+        ) else judged
+        bucket[0] += hit
+        bucket[1] += 1
+
     return {
         "recall": 100 * len(caught) / max(1, len(planted)),
+        "judged": 100 * judged[0] / max(1, judged[1]),
+        "judged_n": judged[1],
+        "mechanical_n": mechanical[1],
         "false_pos": 100 * len(wrong) / max(1, len(good)),
         "changes": len(changes),
         "caught": len(caught),
@@ -160,8 +197,8 @@ def main():
     label = "CLEAN decks (every change is a false positive)" if args.clean else f"{args.set} faults"
     print(f"{label}, model {MODEL}, {args.runs} run(s)"
           + (f", {args.slice} cards each" if args.slice else ""))
-    print(f"\n{'deck':10} {'recall%':>8} {'falsepos%':>10} {'changes':>8} {'tokens':>7}")
-    print("-" * 48)
+    print(f"\n{'deck':10} {'judged%':>8} {'recall%':>8} {'falsepos%':>10} {'changes':>8} {'tokens':>7}")
+    print("-" * 57)
 
     everything = []
     for name in which:
@@ -181,18 +218,26 @@ def main():
             except Exception as err:
                 print(f"{name:10}  failed: {err}")
                 break
-            rows.append(score(reply.get("changes", []), faults, deck))
+            rows.append(score(reply.get("changes", []), faults, deck, name))
             tokens.append(used)
         if not rows:
             continue
 
         avg = lambda k: statistics.mean(r[k] for r in rows)
         everything.append((name, rows))
-        print(f"{name:10} {avg('recall'):>8.1f} {avg('false_pos'):>10.1f} "
-              f"{avg('changes'):>8.1f} {statistics.mean(tokens):>7.0f}")
+        print(f"{name:10} {avg('judged'):>8.1f} {avg('recall'):>8.1f} "
+              f"{avg('false_pos'):>10.1f} {avg('changes'):>8.1f} "
+              f"{statistics.mean(tokens):>7.0f}")
 
     if args.clean or not everything:
         return
+
+    mech = sum(r["mechanical_n"] for _, rows in everything for r in rows[:1])
+    judged = sum(r["judged_n"] for _, rows in everything for r in rows[:1])
+    print(f"\njudged% covers the {judged} faults only judgement catches.")
+    if mech:
+        print(f"{mech} more are removed by clean_deck regardless, and are in "
+              f"recall% but not judged%.")
 
     # The interesting breakdown. One average hides whether it is strong on
     # echoes and blind to pointers.

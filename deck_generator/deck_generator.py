@@ -358,8 +358,19 @@ def stem(text):
     # line, because they are ordinary words that would otherwise slip past.
     if len(word) > 4 and word.endswith("ves"):
         return word[:-3] + "f"
-    for suffix in ("ing", "ers", "er", "es", "s"):
+    # "boxes" -> "box", but "cones" -> "cone", not "con". Only -ch, -sh, -s,
+    # -x, -z and -o take a true -es plural. Everywhere else the e belongs to
+    # the word and the s alone is the plural, which matters because stripping
+    # both left every -e word failing to match its own plural: cone/cones
+    # stemmed to "cone" and "con" and the duplicate check walked right past.
+    if len(word) > 4 and word.endswith("es"):
+        root = word[:-2]
+        return root if root.endswith(("ss", "ch", "sh", "x", "z", "o")) else word[:-1]
+    for suffix in ("ing", "ers", "er", "s"):
         if len(word) > 4 and word.endswith(suffix):
+            # "glass" keeps both: stripping one s split it from "glasses".
+            if suffix == "s" and word.endswith("ss"):
+                break
             return word[: -len(suffix)]
     return word
 

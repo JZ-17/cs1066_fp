@@ -143,14 +143,7 @@ struct DeckLibraryView: View {
         } message: {
             Text("Its words go too. This cannot be undone.")
         }
-        .alert("Could not do that", isPresented: Binding(
-            get: { errorMessage != nil },
-            set: { if !$0 { errorMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) { errorMessage = nil }
-        } message: {
-            Text(errorMessage ?? "")
-        }
+        .spacePanel("Could not do that", message: $errorMessage)
     }
 
     /// Runs a write and turns any failure into a readable alert.

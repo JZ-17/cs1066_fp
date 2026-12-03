@@ -61,6 +61,46 @@ enum Net {
         }
     }
 
+    /// Turns a networking failure into a sentence a player can act on.
+    ///
+    /// The certificate cases are the ones worth separating out. A captive
+    /// portal, the sign in page a cafe or a campus puts in front of its wifi,
+    /// answers every request with its own certificate so it can show you that
+    /// page. The app is right to refuse it: that is exactly what a real
+    /// attacker looks like, and the check cannot tell the two apart.
+    ///
+    /// So the fix is to explain it, never to trust it. Accepting that
+    /// certificate would mean accepting one from any network the player is
+    /// ever on. "Could not reach the server" sends someone to check whether
+    /// the app is broken. "Sign in to this wifi" sends them to the thing that
+    /// actually fixes it.
+    static func describe(_ error: Error) -> String {
+        guard let urlError = error as? URLError else {
+            return error.localizedDescription
+        }
+        switch urlError.code {
+        case .serverCertificateUntrusted,
+             .serverCertificateHasUnknownRoot,
+             .serverCertificateHasBadDate,
+             .serverCertificateNotYetValid,
+             .secureConnectionFailed,
+             .appTransportSecurityRequiresSecureConnection:
+            return "This wifi wants you to sign in first. Open Safari, log in, then try again."
+        case .notConnectedToInternet:
+            return "No connection."
+        case .networkConnectionLost:
+            // Not the same as being offline, and saying so sends people to
+            // check their wifi for no reason.
+            return "The connection dropped. Try again."
+        case .timedOut:
+            return "The server took too long."
+        case .cannotFindHost, .dnsLookupFailed:
+            return "Could not find the server. Check your connection."
+        default:
+            return "Could not reach the server."
+        }
+    }
+
     static func retrying<T>(
         attempts: Int = 3,
         _ work: () async throws -> T
@@ -157,6 +197,24 @@ final class Account {
             case .server(let why): why
             }
         }
+    }
+
+    /// Tells the server the app was opened today.
+    ///
+    /// Accounts nobody returns to are deleted: 180 days for an anonymous one,
+    /// 365 once an email is attached. Something has to move that clock, and
+    /// signing in cannot, because an anonymous player signs in once on first
+    /// launch and the session quietly refreshes forever after. They would
+    /// look idle while playing every day.
+    ///
+    /// A heartbeat, so it fails quietly. Missing one does nothing, and a year
+    /// of them is a problem the player would rather hear about as a slow
+    /// launch than as an error they cannot act on.
+    @MainActor
+    func markSeen() async {
+        guard let client = Supa.client else { return }
+        guard (try? await client.auth.session) != nil else { return }
+        _ = try? await client.rpc("touch_last_seen").execute()
     }
 
     /// Attaches an email to the account that already exists.
@@ -270,20 +328,7 @@ final class Account {
     }
 
     private static func describe(_ error: Error) -> String {
-        if let urlError = error as? URLError {
-            switch urlError.code {
-            case .notConnectedToInternet:
-                return "No connection."
-            case .networkConnectionLost:
-                // Not the same as being offline, and saying so sends people
-                // to check their wifi for no reason.
-                return "The connection dropped. Try again."
-            case .timedOut:
-                return "The server took too long."
-            default:
-                return "Could not reach the server."
-            }
-        }
+        if error is URLError { return Net.describe(error) }
         let text = error.localizedDescription
         // The built in mail sender allows very few messages an hour, and the
         // raw error does not say so.

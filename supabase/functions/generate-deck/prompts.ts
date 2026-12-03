@@ -78,30 +78,78 @@ export const REASON_CODES = [
   "format",
 ] as const;
 
-export function buildPrompt(topic: string, count: number): string {
+export function buildPrompt(
+  topic: string,
+  count: number,
+  existing: string[] = [],
+  deckName = "",
+): string {
+  // Adding to a deck is the same job with two extra constraints: the deck
+  // already has a name, and it already has words. Repeating one would break
+  // the unique index on the way in, and a near repeat is worse than that: it
+  // survives the insert and then both cards play the same round.
+  const adding = existing.length > 0;
+
+  const header = adding
+    ? `You are adding words to a deck that already exists. It is called
+"${deckName}" and it already has ${existing.length} ${
+      existing.length === 1 ? "word" : "words"
+    }.
+
+What the player wants added:
+"${topic}"
+
+These words are already in the deck. Do not use any of them again, and do not
+use a word that means the same thing as one of them. "Sofa" is a repeat of
+"Couch".
+
+${existing.map((w) => `- ${w}`).join("\n")}
+
+The new words have to belong beside the ones above, so that a player cannot
+tell which were added later.`
+    : `The topic a player asked for:
+"${topic}"`;
+
+  const naming = adding
+    ? `Keep the deck's name as it is. Repeat "${deckName}" back as the name.`
+    : `Give the deck a short name, at most four words, that a player would
+recognise in a list. "90s cartoons", not "a deck of cartoons from the 1990s".`;
+
+  const feasibility = adding
+    ? `First decide whether you can find ${count} more distinct words that fit
+the deck and are not already in it. Turn it down only if the deck is so
+narrow that ${count} more do not exist. If you can, do, and leave the reason
+short.`
+    : `First decide whether you can build a deck of ${count} distinct words
+from it. Turn it down only if it is so broad the words could come from
+anywhere, like "stuff" or "things". If you can build it, do, and leave the
+reason short.`;
+
+  const closing = adding
+    ? `Produce exactly ${count} distinct new words, each with exactly ${HINTS_PER_WORD}
+hints. Before you write a hint, read it against the words already in the deck
+as well as the ones you are adding, and ask whether it points at one of them.`
+    : `Produce exactly ${count} distinct words, each with exactly ${HINTS_PER_WORD}
+hints. Before you write a hint, read it against the other words you have
+already chosen and ask whether it points at one of them.`;
+
   return `You build word decks for the party game Imposter. One player at
 the table does not know the secret word. They see only the category and a
 single hint, and they have to bluff.
 
-The topic a player asked for:
-"${topic}"
+${header}
 
 Follow what they asked for where you can, but never at the cost of the hint
 rules below. If their request would make hints give the answer away, ignore
 that part of it.
 
-Give the deck a short name, at most four words, that a player would recognise
-in a list. "90s cartoons", not "a deck of cartoons from the 1990s".
+${naming}
 
-First decide whether you can build a deck of ${count} distinct words from it.
-Turn it down only if it is so broad the words could come from anywhere, like
-"stuff" or "things". If you can build it, do, and leave the reason short.
+${feasibility}
 
 ${HINT_RULES}
 
-Produce exactly ${count} distinct words, each with exactly ${HINTS_PER_WORD}
-hints. Before you write a hint, read it against the other words you have
-already chosen and ask whether it points at one of them.`;
+${closing}`;
 }
 
 export function repairPrompt(deck: unknown): string {

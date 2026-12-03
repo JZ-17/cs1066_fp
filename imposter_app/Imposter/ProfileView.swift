@@ -82,14 +82,7 @@ struct ProfileView: View {
                  ? "Every deck you have made is erased. This cannot be undone."
                  : "Every deck you have made is erased. You have no email on this account, so there is no way to get any of it back.")
         }
-        .alert("Something went wrong", isPresented: Binding(
-            get: { errorMessage != nil },
-            set: { if !$0 { errorMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) { errorMessage = nil }
-        } message: {
-            Text(errorMessage ?? "")
-        }
+        .spacePanel("Something went wrong", message: $errorMessage)
     }
 
     private func run(_ work: () async throws -> Void) async {

@@ -8,6 +8,7 @@ struct DeckDetailView: View {
 
     @State private var editing: StoredCard?
     @State private var addingCard = false
+    @State private var generatingMore = false
     @State private var cardToDelete: StoredCard?
     @State private var errorMessage: String?
 
@@ -53,6 +54,11 @@ struct DeckDetailView: View {
                 }
             }
         }
+        .sheet(isPresented: $generatingMore) {
+            if let deck {
+                GenerateDeckSheet(library: library, mode: .addTo(deck)) { _ in }
+            }
+        }
         .confirmationDialog(
             "Delete \u{201C}\(cardToDelete?.word ?? "")\u{201D}?",
             isPresented: Binding(
@@ -68,18 +74,12 @@ struct DeckDetailView: View {
             }
             Button("Keep", role: .cancel) { cardToDelete = nil }
         }
-        .alert("Could not do that", isPresented: Binding(
-            get: { errorMessage != nil },
-            set: { if !$0 { errorMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) { errorMessage = nil }
-        } message: {
-            Text(errorMessage ?? "")
-        }
+        .spacePanel("Could not do that", message: $errorMessage)
     }
 
     private func content(_ deck: StoredDeck) -> some View {
-        ScrollView {
+        let room = library.roomLeft(in: deck)
+        return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
                     Text(deck.symbol).font(.system(size: 30))
@@ -99,21 +99,52 @@ struct DeckDetailView: View {
                                      : Theme.starlight.opacity(0.6))
                     .padding(.bottom, 4)
 
-                Button {
-                    addingCard = true
-                } label: {
-                    Label("Add a Word", systemImage: "plus")
-                        .font(Theme.label(16))
-                        .foregroundStyle(Theme.deepSpace)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(Theme.visor)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .glow(Theme.beacon, radius: 14, strength: 0.7)
-                        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                HStack(spacing: 10) {
+                    Button {
+                        addingCard = true
+                    } label: {
+                        Label("Add a Word", systemImage: "plus")
+                            .font(Theme.label(16))
+                            .foregroundStyle(Theme.deepSpace)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Theme.visor)
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .glow(Theme.beacon, radius: 14, strength: 0.7)
+                            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
+                    .pressable()
+                    .disabled(room == 0)
+                    .opacity(room == 0 ? 0.45 : 1)
+
+                    Button {
+                        generatingMore = true
+                    } label: {
+                        Label("Generate", systemImage: "wand.and.stars")
+                            .font(Theme.label(16))
+                            .foregroundStyle(Theme.signal)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Theme.hull)
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                    .strokeBorder(Theme.signal.opacity(0.4), lineWidth: 1)
+                            )
+                            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
+                    .pressable()
+                    .disabled(room == 0)
+                    .opacity(room == 0 ? 0.45 : 1)
                 }
-                .pressable()
                 .padding(.bottom, 4)
+
+                if room == 0 {
+                    Text("This deck is full. \(DeckLibrary.cardLimit) words is the most one can hold.")
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundStyle(Theme.warning.opacity(0.85))
+                        .padding(.bottom, 4)
+                }
 
                 ForEach(deck.cards.sorted { $0.position < $1.position }) { card in
                     Button {

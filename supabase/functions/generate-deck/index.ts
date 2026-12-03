@@ -32,7 +32,15 @@ import {
 const num = (name: string, fallback: number) =>
   Number(Deno.env.get(name) ?? fallback);
 
-const USER_DAILY_TOKENS = num("USER_DAILY_TOKENS", 60_000);
+// 35,000 is roughly four decks of 100 words, or many more small ones. A
+// full deck costs about 9,000 tokens: the repair pass sends the whole deck
+// and gets the whole deck back, so it is the expensive half, not the build.
+//
+// "Daily" here is a rolling 24 hours, not a calendar day. A player who runs
+// out at 9pm gets their budget back gradually through the next evening
+// rather than all at once at midnight, and nobody can spend two budgets by
+// generating either side of a date line.
+const USER_DAILY_TOKENS = num("USER_DAILY_TOKENS", 35_000);
 const USER_DAILY_RUNS = num("USER_DAILY_RUNS", 6);
 const PROJECT_DAILY_RUNS = num("PROJECT_DAILY_RUNS", 200);
 
@@ -254,8 +262,20 @@ function stem(text: string): string {
   // knives -> knife, shelves -> shelf. Ordinary words that would otherwise
   // slip past, and one line to catch.
   if (w.length > 4 && w.endsWith("ves")) return w.slice(0, -3) + "f";
-  for (const suffix of ["ing", "ers", "er", "es", "s"]) {
-    if (w.length > 4 && w.endsWith(suffix)) return w.slice(0, -suffix.length);
+  // "boxes" -> "box", but "cones" -> "cone", not "con". Only -ch, -sh, -ss,
+  // -x, -z and -o take a true -es plural. Everywhere else the e belongs to
+  // the word and the s alone is the plural. Stripping both split every -e
+  // word from its own plural, so the duplicate check walked past cone/cones.
+  if (w.length > 4 && w.endsWith("es")) {
+    const root = w.slice(0, -2);
+    return /(?:ss|ch|sh|x|z|o)$/.test(root) ? root : w.slice(0, -1);
+  }
+  for (const suffix of ["ing", "ers", "er", "s"]) {
+    if (w.length > 4 && w.endsWith(suffix)) {
+      // "glass" keeps both: stripping one s split it from "glasses".
+      if (suffix === "s" && w.endsWith("ss")) break;
+      return w.slice(0, -suffix.length);
+    }
   }
   return w;
 }
@@ -308,6 +328,7 @@ Deno.serve(async (request) => {
 
   let topic = "";
   let count = 0;
+  let intoDeck = "";
   let modelOverride = "";
   let thinkingOverride = "";
   let repairOnly: Card[] = [];
@@ -315,6 +336,8 @@ Deno.serve(async (request) => {
     const body = await request.json();
     topic = String(body.topic ?? "").trim();
     count = Number(body.count ?? 0);
+    // Present when adding words to a deck that already exists.
+    if (typeof body.deck_id === "string" && body.deck_id) intoDeck = body.deck_id;
     // Lets a caller pin the model, for comparing one against another.
     if (typeof body.model === "string" && body.model) modelOverride = body.model;
     if (typeof body.thinking === "string" && body.thinking) thinkingOverride = body.thinking;
@@ -368,6 +391,67 @@ Deno.serve(async (request) => {
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
+
+  // Adding to a deck that already exists.
+  //
+  // Checked before any token is spent, and checked here rather than trusting
+  // the app: deck_id arrives from the client, so ownership is a question the
+  // server has to answer. Reading with the caller's own client would do it
+  // through RLS, but then a missing deck and someone else's deck look the
+  // same, and the player gets the wrong sentence.
+  let existingWords: string[] = [];
+  let existingDeckName = "";
+  let nextPosition = 0;
+  if (intoDeck) {
+    const { data: deck, error: deckLookup } = await asService
+      .from("decks")
+      .select("id, name, topic, owner_id")
+      .eq("id", intoDeck)
+      .maybeSingle();
+
+    if (deckLookup) {
+      return reply({ error: `Could not read that deck: ${deckLookup.message}` }, 500);
+    }
+    if (!deck) return reply({ error: "That deck no longer exists." }, 404);
+    if (deck.owner_id !== ownerId) {
+      // Same answer as a missing deck on purpose. Telling the caller that a
+      // deck exists but belongs to someone else is a fact they did not have.
+      return reply({ error: "That deck no longer exists." }, 404);
+    }
+
+    const { data: cards, error: cardLookup } = await asService
+      .from("cards")
+      .select("word, position")
+      .eq("deck_id", intoDeck);
+
+    if (cardLookup) {
+      return reply({ error: `Could not read that deck: ${cardLookup.message}` }, 500);
+    }
+
+    existingWords = (cards ?? []).map((c) => String(c.word));
+    existingDeckName = String(deck.name ?? "");
+    nextPosition = (cards ?? []).reduce(
+      (high, c) => Math.max(high, Number(c.position ?? 0) + 1),
+      0,
+    );
+
+    // The database enforces 100 per deck with a trigger, but it does so one
+    // row at a time, part way through the insert. Catching it here means the
+    // player is told before a model call is paid for, not after.
+    const room = MAX_WORDS - existingWords.length;
+    if (room <= 0) {
+      return reply({
+        error: `That deck is full. A deck holds ${MAX_WORDS} words.`,
+      }, 409);
+    }
+    if (count > room) {
+      return reply({
+        error: room === 1
+          ? "There is room for 1 more word in that deck."
+          : `There is room for ${room} more words in that deck.`,
+      }, 409);
+    }
+  }
 
   // Everything below happens before a single token is spent.
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
@@ -425,7 +509,7 @@ Deno.serve(async (request) => {
     .select("id", { count: "exact", head: true })
     .eq("owner_id", ownerId);
 
-  if ((deckCount ?? 0) >= 50) {
+  if (!intoDeck && (deckCount ?? 0) >= 50) {
     return reply({ error: "You have 50 decks. Delete one before making another." }, 409);
   }
 
@@ -460,7 +544,13 @@ Deno.serve(async (request) => {
     // Step 1: build.
     const models = modelOverride ? [modelOverride] : MODELS;
     const thinking = thinkingOverride || "low";
-    const first = await askWithRetry(geminiKey, buildPrompt(topic, count), BUILD_SCHEMA, models, thinking);
+    const first = await askWithRetry(
+      geminiKey,
+      buildPrompt(topic, count, existingWords, existingDeckName),
+      BUILD_SCHEMA,
+      models,
+      thinking,
+    );
     charge(first.usage);
     const built = first.data;
     if (built.usable === false) {
@@ -508,7 +598,10 @@ Deno.serve(async (request) => {
   // and anything repeated, since a duplicate word breaks the unique index and
   // would take the whole insert down with it.
   const banned = bannedHints(topic);
-  const seen = new Set<string>();
+  // Seeded with what the deck already holds. The unique index would reject a
+  // repeat anyway, but it would reject the whole insert with it, losing the
+  // good words too. Dropping the repeat here keeps the rest.
+  const seen = new Set<string>(existingWords.map((w) => w.toLowerCase()));
   const rows = cards
     .map((card) => ({
       word: String(card?.word ?? "").trim(),
@@ -524,21 +617,29 @@ Deno.serve(async (request) => {
 
   if (rows.length === 0) {
     await logGeneration(false);
-    return reply({ error: "Nothing usable came back. Try a different topic." }, 502);
+    return reply({
+      error: intoDeck
+        ? "Nothing new came back. Everything it wrote was already in the deck."
+        : "Nothing usable came back. Try a different topic.",
+    }, 502);
   }
 
-  // Write the deck, then its cards.
-  const deckId = crypto.randomUUID();
-  const { error: deckError } = await asService.from("decks").insert({
-    id: deckId,
-    owner_id: ownerId,
-    name: deckName,
-    symbol: "✨",
-    topic,
-  });
-  if (deckError) {
-    await logGeneration(false);
-    return reply({ error: `Could not save the deck: ${deckError.message}` }, 500);
+  // Write the deck, then its cards. An existing deck skips the first half.
+  const deckId = intoDeck || crypto.randomUUID();
+  if (!intoDeck) {
+    const { error: deckError } = await asService.from("decks").insert({
+      id: deckId,
+      owner_id: ownerId,
+      name: deckName,
+      symbol: "✨",
+      topic,
+    });
+    if (deckError) {
+      await logGeneration(false);
+      return reply({ error: `Could not save the deck: ${deckError.message}` }, 500);
+    }
+  } else {
+    deckName = existingDeckName;
   }
 
   const { error: cardsError } = await asService.from("cards").insert(
@@ -546,13 +647,15 @@ Deno.serve(async (request) => {
       deck_id: deckId,
       word: card.word,
       hints: card.hints,
-      position: index,
+      position: nextPosition + index,
     })),
   );
 
   if (cardsError) {
-    // Do not leave an empty deck behind.
-    await asService.from("decks").delete().eq("id", deckId);
+    // Only clean up a deck this request created. Deleting one the player
+    // already had, because an insert into it failed, would destroy work that
+    // had nothing to do with this call.
+    if (!intoDeck) await asService.from("decks").delete().eq("id", deckId);
     await logGeneration(false);
     return reply({ error: `Could not save the words: ${cardsError.message}` }, 500);
   }
@@ -563,6 +666,8 @@ Deno.serve(async (request) => {
     deck_id: deckId,
     name: deckName,
     words: rows.length,
+    added_to_existing: Boolean(intoDeck),
+    deck_total: existingWords.length + rows.length,
     asked_for: count,
     repaired: changes.length,
     examined,

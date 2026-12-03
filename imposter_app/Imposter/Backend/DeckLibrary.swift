@@ -345,6 +345,78 @@ final class DeckLibrary {
     ///
     /// Returns the new deck's id once it is saved and the list has caught up.
     @MainActor
+    /// The most words the generator will add to a deck that already exists.
+    static let cardLimit = 100
+
+    /// How many more words will fit in a deck.
+    ///
+    /// The database enforces this with a trigger, one row at a time, part way
+    /// through the insert. Knowing it here means the slider can stop at the
+    /// right number instead of letting someone ask for words that cannot fit.
+    func roomLeft(in deck: StoredDeck) -> Int {
+        max(0, Self.cardLimit - deck.cards.count)
+    }
+
+    /// Adds generated words to a deck the player already has.
+    ///
+    /// The same endpoint as a new deck, with the deck's id attached. The
+    /// server does the work that matters: it checks the deck is theirs, hands
+    /// the model the words already in it so nothing repeats, and refuses
+    /// before spending anything if there is not room.
+    ///
+    /// Returns how many words actually landed, which is not always what was
+    /// asked for. The filters drop a word that loses all its hints, and
+    /// anything the model wrote twice.
+    @discardableResult
+    func addGeneratedCards(to deckId: UUID, prompt: String, count: Int) async throws -> Int {
+        let trimmed = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            throw WriteError.badHints("Say what to add first.")
+        }
+        guard let client else { throw WriteError.offline }
+
+        struct Request: Encodable {
+            let topic: String
+            let count: Int
+            let deck_id: String
+        }
+        struct Reply: Decodable {
+            let deck_id: UUID?
+            let words: Int?
+            let deck_total: Int?
+            let error: String?
+        }
+
+        let reply: Reply
+        do {
+            try await signInIfNeeded(client)
+            reply = try await client.functions.invoke(
+                "generate-deck",
+                options: FunctionInvokeOptions(
+                    body: Request(
+                        topic: trimmed,
+                        count: count,
+                        deck_id: deckId.uuidString.lowercased()
+                    )
+                )
+            )
+        } catch let error as FunctionsError {
+            throw WriteError.server(Self.explain(error))
+        } catch {
+            throw WriteError.server(Self.describe(error))
+        }
+
+        if let complaint = reply.error { throw WriteError.server(complaint) }
+
+        // The function wrote straight to the database. refresh() picks the
+        // new cards up by itself: adding a card bumps the deck's updated_at,
+        // which is exactly the signal the sync uses to decide a deck is stale
+        // and refetch its cards.
+        await refresh()
+        await refreshQuota()
+        return reply.words ?? 0
+    }
+
     func generateDeck(prompt: String, count: Int) async throws -> UUID {
         let trimmed = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw WriteError.badHints("Pick a topic first.") }
@@ -500,15 +572,7 @@ final class DeckLibrary {
     }
 
     private static func describe(_ error: Error) -> String {
-        guard let urlError = error as? URLError else { return error.localizedDescription }
-        switch urlError.code {
-        case .notConnectedToInternet, .networkConnectionLost:
-            return "No connection."
-        case .timedOut:
-            return "The server took too long."
-        default:
-            return "Could not reach the server."
-        }
+        Net.describe(error)
     }
 }
 

@@ -14,6 +14,10 @@ struct HomeView: View {
 
     /// The one time offer to keep their decks.
     @State private var showOffer = false
+
+    /// A long lived install may not relaunch for weeks, so coming back to the
+    /// foreground counts as being used too.
+    @Environment(\.scenePhase) private var scenePhase
     @State private var openingSignUp = false
 
     var body: some View {
@@ -125,6 +129,9 @@ struct HomeView: View {
         .onOpenURL { url in
             Task { await account.handleCallback(url) }
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await account.markSeen() } }
+        }
         .overlay {
             if let exit = flow.leaving {
                 AirlockCover(title: exit.title)
@@ -139,6 +146,9 @@ struct HomeView: View {
             settings.setAvailableDecks(library.all)
 
             await account.refresh()
+            // Moves the retention clock. Without it an account that is used
+            // every day still looks abandoned.
+            await account.markSeen()
             // Only once, only while there is nothing keeping their decks, and
             // only if the backend is actually switched on.
             if SupabaseConfig.isConfigured, !account.hasSeenOffer, !account.isSignedUp {

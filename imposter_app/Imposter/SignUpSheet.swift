@@ -53,14 +53,7 @@ struct SignUpSheet: View {
                     .accessibilityLabel("Close")
                 }
             }
-            .alert("Could not send it", isPresented: Binding(
-                get: { errorMessage != nil },
-                set: { if !$0 { errorMessage = nil } }
-            )) {
-                Button("OK", role: .cancel) { errorMessage = nil }
-            } message: {
-                Text(errorMessage ?? "")
-            }
+            .spacePanel("Could not send it", message: $errorMessage)
         }
     }
 

@@ -12,14 +12,50 @@ import SwiftUI
 /// deck that turns up later is harder to explain than one that takes a moment.
 struct GenerateDeckSheet: View {
 
+    /// Making a deck, or adding to one that exists.
+    ///
+    /// The same screen either way, because it is the same question: describe
+    /// what you want and say how many. Only the limits and the wording move.
+    enum Mode: Equatable {
+        case newDeck
+        case addTo(StoredDeck)
+    }
+
     @Bindable var library: DeckLibrary
 
-    /// Handed the new deck's id, so the caller can open it.
+    var mode: Mode = .newDeck
+
+    /// Handed the deck's id, so the caller can open it.
     let onFinished: (UUID) -> Void
 
     @Environment(\.dismiss) private var dismiss
 
-    private static let wordRange = 1...100
+    /// What a deck can hold in total.
+    private static let ceiling = 100
+
+    /// How many words this particular run may ask for.
+    ///
+    /// A deck of 95 can take 5 more, so the slider stops at 5. Letting
+    /// someone ask for 100 and then telling them no afterwards would be a
+    /// worse way to say the same thing.
+    private var wordRange: ClosedRange<Int> {
+        switch mode {
+        case .newDeck:
+            return 1...Self.ceiling
+        case .addTo(let deck):
+            return 1...max(1, library.roomLeft(in: deck))
+        }
+    }
+
+    private var existingDeck: StoredDeck? {
+        if case .addTo(let deck) = mode { return deck }
+        return nil
+    }
+
+    private var isFull: Bool {
+        guard let deck = existingDeck else { return false }
+        return library.roomLeft(in: deck) == 0
+    }
 
     @State private var prompt = ""
     @State private var count = 30
@@ -40,7 +76,9 @@ struct GenerateDeckSheet: View {
         prompt.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    private var ready: Bool { trimmed.count >= 3 && !working && library.hasAllowance }
+    private var ready: Bool {
+        trimmed.count >= 3 && !working && library.hasAllowance && !isFull
+    }
 
     var body: some View {
         NavigationStack {
@@ -54,7 +92,7 @@ struct GenerateDeckSheet: View {
             }
             .background { Theme.backdrop }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle("Generate a Deck")
+            .navigationTitle(existingDeck == nil ? "Generate a Deck" : "Add More Words")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -76,15 +114,11 @@ struct GenerateDeckSheet: View {
                         .foregroundStyle(Theme.signal)
                 }
             }
-            .task { await library.refreshQuota() }
-            .alert("Could not make it", isPresented: Binding(
-                get: { errorMessage != nil },
-                set: { if !$0 { errorMessage = nil } }
-            )) {
-                Button("OK", role: .cancel) { errorMessage = nil }
-            } message: {
-                Text(errorMessage ?? "")
+            .task {
+                clampToRoom()
+                await library.refreshQuota()
             }
+            .spacePanel("Could not make it", message: $errorMessage)
         }
         .interactiveDismissDisabled(working)
     }
@@ -94,7 +128,7 @@ struct GenerateDeckSheet: View {
     private var waiting: some View {
         VStack(spacing: 24) {
             Spacer(minLength: 40)
-            CrewLoader(label: "WRITING YOUR DECK")
+            CrewLoader(label: existingDeck == nil ? "WRITING YOUR DECK" : "WRITING NEW WORDS")
             VStack(spacing: 6) {
                 Text("Thinking up \(count) words")
                     .font(Theme.label(16))
@@ -116,13 +150,16 @@ struct GenerateDeckSheet: View {
             promptBox
             countRow
             generateButton
+            contentWarning
             allowanceBar
         }
     }
 
     private var promptBox: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("WHAT SHOULD THE DECK BE ABOUT")
+            Text(existingDeck == nil
+                 ? "WHAT SHOULD THE DECK BE ABOUT"
+                 : "WHAT SHOULD IT ADD")
                 .font(Theme.label(12))
                 .tracking(3)
                 .foregroundStyle(Theme.starlight.opacity(0.5))
@@ -130,7 +167,9 @@ struct GenerateDeckSheet: View {
             TextField(
                 "",
                 text: $prompt,
-                prompt: Text("90s cartoons, nothing after 1999")
+                prompt: Text(existingDeck == nil
+                             ? "90s cartoons, nothing after 1999"
+                             : "more of the same, but desserts")
                     .foregroundColor(Theme.starlight.opacity(0.3)),
                 axis: .vertical
             )
@@ -153,7 +192,7 @@ struct GenerateDeckSheet: View {
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .animation(Theme.quick, value: focus)
 
-            Text("Say it however you like. Narrow beats broad: “kitchen gadgets” works, “stuff” does not.")
+            Text(promptAdvice)
                 .font(.system(size: 13, weight: .medium, design: .rounded))
                 .foregroundStyle(Theme.starlight.opacity(0.5))
                 .fixedSize(horizontal: false, vertical: true)
@@ -176,7 +215,7 @@ struct GenerateDeckSheet: View {
                     get: { Double(count) },
                     set: { count = Int($0.rounded()) }
                 ),
-                in: Double(Self.wordRange.lowerBound)...Double(Self.wordRange.upperBound),
+                in: Double(wordRange.lowerBound)...Double(wordRange.upperBound),
                 step: 1
             )
             .tint(Theme.beacon)
@@ -227,7 +266,7 @@ struct GenerateDeckSheet: View {
 
     private func commitCount() {
         let typed = Int(countText.filter(\.isNumber))
-        if let typed, Self.wordRange.contains(typed) {
+        if let typed, wordRange.contains(typed) {
             count = typed
         } else {
             // Spring back, and say so.
@@ -241,9 +280,26 @@ struct GenerateDeckSheet: View {
         }
     }
 
+    private var promptAdvice: String {
+        guard let deck = existingDeck else {
+            return "Say it however you like. Narrow beats broad: “kitchen gadgets” works, “stuff” does not."
+        }
+        let room = library.roomLeft(in: deck)
+        if room == 0 {
+            return "“\(deck.name)” is full. A deck holds \(Self.ceiling) words."
+        }
+        return "“\(deck.name)” has \(deck.cards.count). There is room for \(room) more. "
+            + "It will not repeat a word already in there."
+    }
+
     private var countAdvice: String {
         if rejected {
-            return "Pick a number from \(Self.wordRange.lowerBound) to \(Self.wordRange.upperBound)."
+            return "Pick a number from \(wordRange.lowerBound) to \(wordRange.upperBound)."
+        }
+        if existingDeck != nil {
+            return count == 1
+                ? "One more word."
+                : "\(count) more words, on top of what is already there."
         }
         switch count {
         case ..<8:  return "Enough to try an idea out, not to play a night on."
@@ -254,7 +310,8 @@ struct GenerateDeckSheet: View {
 
     private var generateButton: some View {
         Button { generate() } label: {
-            Label("Generate", systemImage: "wand.and.stars")
+            Label(existingDeck == nil ? "Generate" : "Add Words",
+                  systemImage: "wand.and.stars")
                 .font(Theme.label(17))
                 .foregroundStyle(Theme.deepSpace)
                 .frame(maxWidth: .infinity)
@@ -267,6 +324,36 @@ struct GenerateDeckSheet: View {
         .pressable()
         .disabled(!ready)
         .opacity(ready ? 1 : 0.5)
+    }
+
+    /// Says plainly that a machine wrote it.
+    ///
+    /// Kept on the screen rather than behind a one time box they tap through
+    /// and forget. It is short, it is above the allowance, and it is there
+    /// every time they ask for a deck, which is the only moment it means
+    /// anything.
+    private var contentWarning: some View {
+        HStack(alignment: .top, spacing: 9) {
+            Image(systemName: "exclamationmark.circle.fill")
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(Theme.warning.opacity(0.9))
+                .padding(.top, 1)
+
+            Text("An AI writes these decks. It can get things wrong, or write "
+                 + "something rude or offensive. Read a deck before you play "
+                 + "it. You use what it makes at your own risk.")
+                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .foregroundStyle(Theme.starlight.opacity(0.6))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.warning.opacity(0.07))
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(Theme.warning.opacity(0.22), lineWidth: 1)
+        )
     }
 
     // MARK: The allowance
@@ -304,7 +391,15 @@ struct GenerateDeckSheet: View {
         working = true
         Task {
             do {
-                let id = try await library.generateDeck(prompt: trimmed, count: count)
+                let id: UUID
+                if let deck = existingDeck {
+                    try await library.addGeneratedCards(
+                        to: deck.id, prompt: trimmed, count: count
+                    )
+                    id = deck.id
+                } else {
+                    id = try await library.generateDeck(prompt: trimmed, count: count)
+                }
                 working = false
                 onFinished(id)
                 dismiss()
@@ -313,5 +408,14 @@ struct GenerateDeckSheet: View {
                 errorMessage = error.localizedDescription
             }
         }
+    }
+
+    /// Keeps the asked for number inside what will actually fit.
+    ///
+    /// A deck with room for 5 should not open this screen showing 30.
+    private func clampToRoom() {
+        if count > wordRange.upperBound { count = wordRange.upperBound }
+        if count < wordRange.lowerBound { count = wordRange.lowerBound }
+        countText = "\(count)"
     }
 }
