@@ -17,12 +17,25 @@ enum SupabaseConfig {
     /// Project Settings > API > publishable key, starting with `sb_publishable_`.
     static let publishableKey = "sb_publishable_TxTcW5CcRNHyfKI6R_aYAA_u-3Hzzmg"
 
-    /// Where an email confirmation link comes back to.
+    /// The custom scheme the app answers on.
     ///
-    /// Registered as a URL scheme in Info.plist. It has to be on the project's
-    /// allow list too, under Authentication > URL Configuration, or Supabase
-    /// ignores it and falls back to the Site URL.
-    static let authCallback = URL(string: "edu.harvard.cs1066.imposter://auth-callback")!
+    /// Registered in Info.plist. Only a device with the app installed knows
+    /// what this means, which is why it is no longer what Supabase is told to
+    /// redirect to.
+    static let appCallback = URL(string: "edu.harvard.cs1066.imposter://auth-callback")!
+
+    /// Where a confirmation link is sent.
+    ///
+    /// A real web page, not the scheme above. An email gets opened wherever
+    /// the person reads their mail, and that is usually not the phone with
+    /// the app on it. A browser handed a custom scheme it does not know shows
+    /// a blank page, so the confirmation would work and look broken.
+    ///
+    /// This page forwards into the app when the app is there, and explains
+    /// itself when it is not. It has to be on the project's allow list under
+    /// Authentication > URL Configuration, or Supabase ignores it and falls
+    /// back to the Site URL.
+    static let authCallback = url.appendingPathComponent("functions/v1/auth-landing")
 
     /// False until the key above is filled in.
     ///
