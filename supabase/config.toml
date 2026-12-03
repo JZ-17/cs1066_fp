@@ -257,6 +257,25 @@ otp_expiry = 3600
 # subject = "You have been invited"
 # content_path = "./supabase/templates/invite.html"
 
+# The log in email.
+#
+# The stock template carries only a link, and a link has to be opened on the
+# phone running the app. People read their email on whatever is in front of
+# them, which is usually not that phone. So this leads with the six digit
+# code, which can be carried across by hand from anywhere, and keeps the link
+# underneath for when it does happen to be opened in the right place.
+# DO NOT run a bare `supabase config push` to apply this.
+#
+# The rest of this file is the stock local template, and push treats every
+# declared property as intent. A bare push to production would have turned
+# email confirmations off, replaced the redirect allow list with localhost,
+# and disabled TOTP, because those are the defaults sitting in here. Run
+# `supabase config diff` first, every time. Paste this template into the
+# dashboard by hand instead: Authentication > Emails > Magic Link.
+[auth.email.template.magic_link]
+subject = "Your Imposter log in code"
+content_path = "./supabase/templates/magic_link.html"
+
 # Uncomment to customize notification email template
 # [auth.email.notification.password_changed]
 # enabled = true

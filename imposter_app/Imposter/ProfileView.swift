@@ -5,8 +5,10 @@ import SwiftUI
 struct ProfileView: View {
 
     @Bindable var account: Account
+    @Bindable var library: DeckLibrary
 
     @State private var signingUp = false
+    @State private var loggingIn = false
     @State private var confirmingSignOut = false
     @State private var confirmingDelete = false
     @State private var errorMessage: String?
@@ -37,6 +39,13 @@ struct ProfileView: View {
                         detail: "Add an email so your decks survive a new phone.",
                         tint: Theme.signal
                     ) { signingUp = true }
+
+                    row(
+                        icon: "arrow.right.to.line",
+                        title: "Log In",
+                        detail: "Already saved your decks? Get them back here.",
+                        tint: Theme.beacon
+                    ) { loggingIn = true }
                 }
 
                 row(
@@ -59,6 +68,9 @@ struct ProfileView: View {
         .task { await account.refresh() }
         .sheet(isPresented: $signingUp) {
             SignUpSheet(account: account)
+        }
+        .sheet(isPresented: $loggingIn) {
+            LogInSheet(account: account, library: library)
         }
         .confirmationDialog("Log out?", isPresented: $confirmingSignOut, titleVisibility: .visible) {
             Button("Log Out", role: .destructive) {

@@ -95,7 +95,7 @@ struct HomeView: View {
                 case .customDeck(let id):
                     DeckDetailView(library: library, deckID: id)
                 case .profile:
-                    ProfileView(account: account)
+                    ProfileView(account: account, library: library)
                 case .builtInDeck(let id):
                     if let deck = Decks.all.first(where: { $0.id == id }) {
                         BuiltInDeckView(deck: deck)

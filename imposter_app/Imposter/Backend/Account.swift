@@ -143,6 +143,9 @@ final class Account {
     /// Set after a sign up request, until they click the link in the email.
     private(set) var awaitingConfirmation: String?
 
+    /// Set after asking to log in, until the code is entered or given up on.
+    private(set) var awaitingLogin: String?
+
     private(set) var busy = false
 
     var isSignedUp: Bool { email != nil && !isAnonymous }
@@ -188,12 +191,18 @@ final class Account {
     enum AccountError: LocalizedError {
         case offline
         case badAddress
+        case badCode
+        case noSuchAccount
+        case notWaiting
         case server(String)
 
         var errorDescription: String? {
             switch self {
             case .offline:         "You need a connection for this."
             case .badAddress:      "That does not look like an email address."
+            case .badCode:         "That is not a full code. Check the email again."
+            case .noSuchAccount:   "No account uses that email. Check the spelling."
+            case .notWaiting:      "Ask for a new code first."
             case .server(let why): why
             }
         }
@@ -245,6 +254,89 @@ final class Account {
             throw AccountError.server(Self.describe(error))
         }
     }
+
+    // MARK: Getting back in
+    //
+    // Attaching an email was only ever half of it. It made an account
+    // reachable in principle and gave nobody a way to actually reach it, so
+    // logging out handed you a new anonymous account and left the old one and
+    // every deck on it stranded. The Log Out dialog even promised you could
+    // sign back in. This is that promise.
+
+    /// Emails a six digit code to an account that already exists.
+    ///
+    /// shouldCreateUser is false on purpose. The default is to make a new
+    /// account for an address nobody has used, which would answer a typo by
+    /// silently signing you into an empty account that looks like yours with
+    /// everything missing. Far better to say no such account.
+    @MainActor
+    func sendLoginCode(to address: String) async throws {
+        let trimmed = address.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard Self.looksLikeAnEmail(trimmed) else { throw AccountError.badAddress }
+        guard let client = Supa.client else { throw AccountError.offline }
+
+        busy = true
+        defer { busy = false }
+
+        do {
+            try await Net.retrying {
+                try await client.auth.signInWithOTP(
+                    email: trimmed,
+                    redirectTo: SupabaseConfig.authCallback,
+                    shouldCreateUser: false
+                )
+            }
+            awaitingLogin = trimmed
+        } catch {
+            let text = Self.describe(error).lowercased()
+            if text.contains("signups not allowed") || text.contains("not found")
+                || text.contains("otp_disabled") {
+                throw AccountError.noSuchAccount
+            }
+            throw AccountError.server(Self.describe(error))
+        }
+    }
+
+    /// Trades the code for the account it belongs to.
+    ///
+    /// A code rather than only a link, because the link has to be opened on
+    /// the phone running the app and email is read wherever people read
+    /// email. Six numbers can be carried across from a laptop by hand. The
+    /// link still works when it is opened in the right place.
+    /// How long a code can be.
+    ///
+    /// Not a fixed six. The project's otp_length is a server setting and this
+    /// one is set to eight, so hard coding six here would have refused every
+    /// real code before it was ever sent. The range is wide on purpose and
+    /// the server does the deciding.
+    static let codeLength = 6...10
+
+    @MainActor
+    func logIn(code: String) async throws {
+        guard let address = awaitingLogin else { throw AccountError.notWaiting }
+        let digits = code.filter(\.isNumber)
+        guard Self.codeLength.contains(digits.count) else { throw AccountError.badCode }
+        guard let client = Supa.client else { throw AccountError.offline }
+
+        busy = true
+        defer { busy = false }
+
+        do {
+            let session = try await Net.retrying {
+                try await client.auth.verifyOTP(
+                    email: address, token: digits, type: .email
+                )
+            }
+            apply(session.user)
+            awaitingLogin = nil
+            awaitingConfirmation = nil
+        } catch {
+            throw AccountError.server(Self.describe(error))
+        }
+    }
+
+    @MainActor
+    func cancelLogin() { awaitingLogin = nil }
 
     /// Signs out and starts a fresh anonymous account.
     ///
