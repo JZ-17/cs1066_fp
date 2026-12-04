@@ -37,6 +37,29 @@ enum SupabaseConfig {
     /// back to the Site URL.
     static let authCallback = url.appendingPathComponent("functions/v1/auth-landing")
 
+    /// Which errand the link is running.
+    ///
+    /// Supabase sends the same shaped redirect either way and does not say
+    /// which it was, so the landing page cannot tell a first time
+    /// confirmation from someone signing back in. It said "email confirmed"
+    /// to both, which is wrong half the time and confusing exactly when
+    /// somebody is already unsure whether it worked.
+    ///
+    /// We own redirectTo, so the answer goes in it. Supabase appends its own
+    /// parameters and leaves ours alone.
+    enum AuthFlow: String {
+        case confirm    // attaching an email for the first time
+        case login      // getting back into an account
+
+        var callback: URL {
+            var parts = URLComponents(
+                url: SupabaseConfig.authCallback, resolvingAgainstBaseURL: false
+            )!
+            parts.queryItems = [URLQueryItem(name: "flow", value: rawValue)]
+            return parts.url!
+        }
+    }
+
     /// False until the key above is filled in.
     ///
     /// The app checks this before it tries to reach the network. Without it, a

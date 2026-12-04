@@ -26,14 +26,30 @@ if [ -z "$RAW" ]; then
     exit 1
 fi
 
-# Unwrap Gmail's redirect and percent decode, if it is wrapped at all.
+# Three shapes arrive here and all of them should work:
+#
+#   the google.com/url?q=... wrapper Gmail puts around links
+#   the supabase .../auth/v1/verify?token=... link from the email
+#   the .../functions/v1/auth-landing?code=... page it redirects to
+#
+# The last one is the interesting case. Opening the landing page in the
+# simulator works, because Safari there forwards into the app, but going
+# straight to the app skips a hop and a redirect that can only be spent once.
 URL=$(python3 -c '
 import sys, urllib.parse as u
 raw = sys.argv[1].strip()
 parts = u.urlparse(raw)
+
+# Gmail wraps links for click tracking.
 if parts.netloc.endswith("google.com") and parts.path == "/url":
-    q = u.parse_qs(parts.query).get("q", [""])[0]
-    raw = q or raw
+    raw = u.parse_qs(parts.query).get("q", [""])[0] or raw
+    parts = u.urlparse(raw)
+
+# Already on the landing page: take the deep link straight out of it rather
+# than loading the page again. A PKCE code is good once.
+if parts.path.endswith("/auth-landing"):
+    raw = "edu.harvard.cs1066.imposter://auth-callback?" + parts.query
+
 print(raw)
 ' "$RAW")
 

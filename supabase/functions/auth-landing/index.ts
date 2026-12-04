@@ -20,6 +20,20 @@
 
 const APP_SCHEME = "edu.harvard.cs1066.imposter://auth-callback";
 
+// Drawn, not typed. An emoji here came through as "âœ…" on at least one
+// browser, which is a UTF-8 string being read as Latin-1 somewhere out of
+// our hands. A path has no encoding to get wrong.
+const TICK =
+  `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+     <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const BANG =
+  `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+     <path d="M12 8v5m0 3.5v.01M10.3 3.9 2.6 17.2A1.9 1.9 0 0 0 4.3 20h15.4a1.9
+              1.9 0 0 0 1.7-2.8L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
 function page(opts: { ok: boolean; title: string; detail: string; deepLink: string }) {
   return `<!doctype html>
 <html lang="en">
@@ -48,7 +62,7 @@ function page(opts: { ok: boolean; title: string; detail: string; deepLink: stri
   }
   .mark {
     width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%;
-    display: grid; place-items: center; font-size: 34px;
+    display: grid; place-items: center; color: var(--accent);
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   }
@@ -66,7 +80,7 @@ function page(opts: { ok: boolean; title: string; detail: string; deepLink: stri
 </head>
 <body>
   <main class="panel">
-    <div class="mark">${opts.ok ? "✅" : "⚠️"}</div>
+    <div class="mark">${opts.ok ? TICK : BANG}</div>
     <h1>${opts.title}</h1>
     <p>${opts.detail}</p>
     <a class="btn" href="${opts.deepLink}">Open Imposter</a>
@@ -96,6 +110,11 @@ Deno.serve((request) => {
   const failed = url.searchParams.get("error") ??
     url.searchParams.get("error_description");
 
+  // The app puts this on the redirect, because Supabase sends the same
+  // shaped reply for both and the wrong sentence here is worse than a vague
+  // one. Someone signing back in was being told their email was confirmed.
+  const loggingIn = url.searchParams.get("flow") === "login";
+
   const body = failed
     ? page({
       ok: false,
@@ -106,9 +125,10 @@ Deno.serve((request) => {
     })
     : page({
       ok: true,
-      title: "Email confirmed",
-      detail: "Your decks are saved to this address now. You can close this " +
-        "tab.",
+      title: loggingIn ? "You are signed in" : "Email confirmed",
+      detail: loggingIn
+        ? "Open the app to pick up where you left off. Your decks are waiting."
+        : "Your decks are saved to this address now. You can close this tab.",
       deepLink,
     });
 

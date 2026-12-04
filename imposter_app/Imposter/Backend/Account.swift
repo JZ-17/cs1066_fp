@@ -244,7 +244,7 @@ final class Account {
             _ = try await Net.retrying {
                 try await client.auth.update(
                     user: UserAttributes(email: trimmed),
-                    redirectTo: SupabaseConfig.authCallback
+                    redirectTo: SupabaseConfig.AuthFlow.confirm.callback
                 )
             }
             // Supabase sends a confirmation link. Nothing changes on the
@@ -282,7 +282,7 @@ final class Account {
             try await Net.retrying {
                 try await client.auth.signInWithOTP(
                     email: trimmed,
-                    redirectTo: SupabaseConfig.authCallback,
+                    redirectTo: SupabaseConfig.AuthFlow.login.callback,
                     shouldCreateUser: false
                 )
             }
