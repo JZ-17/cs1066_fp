@@ -54,9 +54,9 @@ port = 54329
 # Configure one of the supported pooler modes: `transaction`, `session`.
 pool_mode = "transaction"
 # How many server connections to allow per user/database pair.
-default_pool_size = 20
+default_pool_size = 15
 # Maximum number of client connections allowed.
-max_client_conn = 100
+max_client_conn = 200
 
 # [db.vault]
 # secret_key = "env(SECRET_VALUE)"
@@ -150,9 +150,9 @@ max_catalogs = 2
 
 # Store vector embeddings in S3 for large and durable datasets
 [storage.vector]
-enabled = true
-max_buckets = 10
-max_indexes = 5
+enabled = false
+# max_buckets = 10
+# max_indexes = 5
 
 # Vector Buckets is available to Supabase Pro plan.
 # [storage.vector.buckets.documents-openai]
@@ -161,11 +161,16 @@ max_indexes = 5
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "http://127.0.0.1:3000"
+site_url = "http://localhost:3000"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["https://127.0.0.1:3000"]
+additional_redirect_urls = [
+  "edu.harvard.cs1066.imposter://auth-callback",
+  # The trailing ** lets the ?flow= query string through. Supabase matches
+  # redirect URLs exactly unless they are wildcarded.
+  "https://ckivudtwicyyikslzlfo.supabase.co/functions/v1/auth-landing**",
+]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # JWT issuer URL. If not set, defaults to auth.external_url.
@@ -187,7 +192,7 @@ enable_manual_linking = false
 minimum_password_length = 6
 # Passwords that do not meet the following requirements will be rejected as weak. Supported values
 # are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
-password_requirements = ""
+# password_requirements = ""
 
 # Configure passkey sign-ins.
 # [auth.passkey]
@@ -229,16 +234,16 @@ enabled = true
 # addresses. If disabled, only the new email is required to confirm.
 double_confirm_changes = true
 # If enabled, users need to confirm their email address before signing in.
-enable_confirmations = false
+enable_confirmations = true
 # If enabled, users will need to reauthenticate or have logged in recently to change their password.
 secure_password_change = false
 # If enabled, users will need to provide their current password to change their password, unless
 # they signed in with a one-time password, magic link, or recovery link.
 # require_current_password = true
 # Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-max_frequency = "1s"
+max_frequency = "1m0s"
 # Number of characters used in the email OTP.
-otp_length = 6
+otp_length = 8
 # Number of seconds before the email OTP expires (defaults to 1 hour).
 otp_expiry = 3600
 
@@ -261,20 +266,24 @@ otp_expiry = 3600
 #
 # The stock template carries only a link, and a link has to be opened on the
 # phone running the app. People read their email on whatever is in front of
-# them, which is usually not that phone. So this leads with the six digit
-# code, which can be carried across by hand from anywhere, and keeps the link
-# underneath for when it does happen to be opened in the right place.
-# DO NOT run a bare `supabase config push` to apply this.
+# them, which is usually not that phone. So the template in
+# ./supabase/templates/magic_link.html leads with the code, which can be
+# carried across by hand from anywhere, and keeps the link underneath for
+# when it does happen to be opened in the right place.
 #
-# The rest of this file is the stock local template, and push treats every
-# declared property as intent. A bare push to production would have turned
-# email confirmations off, replaced the redirect allow list with localhost,
-# and disabled TOTP, because those are the defaults sitting in here. Run
-# `supabase config diff` first, every time. Paste this template into the
-# dashboard by hand instead: Authentication > Emails > Magic Link.
-[auth.email.template.magic_link]
-subject = "Your Imposter log in code"
-content_path = "./supabase/templates/magic_link.html"
+# It is commented out because editing templates needs custom SMTP, which this
+# project does not have yet. Paste it into the dashboard by hand instead:
+# Authentication > Emails > Magic Link. Uncommenting it here would make
+# `config push` try to write a template the API will refuse.
+#
+# On push generally: it treats every declared property as intent, and leaves
+# undeclared ones alone. The values below this point were reconciled against
+# production, so a push is currently a no-op. That stays true only as long as
+# nobody edits production from the dashboard. Run `supabase config diff`
+# first, every time, and read what it says before answering yes.
+# [auth.email.template.magic_link]
+# subject = "Your Imposter log in code"
+# content_path = "./supabase/templates/magic_link.html"
 
 # Uncomment to customize notification email template
 # [auth.email.notification.password_changed]
@@ -287,7 +296,7 @@ content_path = "./supabase/templates/magic_link.html"
 # To block new signups only, set enable_signup = false under [auth] instead.
 enabled = false
 # If enabled, users need to confirm their phone number before signing in.
-enable_confirmations = false
+enable_confirmations = true
 # Template for sending OTP to users
 template = "Your code is {{ .Code }}"
 # Controls the minimum amount of time that must pass before sending another sms otp.
@@ -330,8 +339,8 @@ max_enrolled_factors = 10
 
 # Control MFA via App Authenticator (TOTP)
 [auth.mfa.totp]
-enroll_enabled = false
-verify_enabled = false
+enroll_enabled = true
+verify_enabled = true
 
 # Configure MFA via Phone Messaging
 [auth.mfa.phone]
