@@ -26,27 +26,37 @@ enum SupabaseConfig {
 
     /// Where a confirmation link is sent.
     ///
-    /// A real web page, not the scheme above. An email gets opened wherever
-    /// the person reads their mail, and that is usually not the phone with
-    /// the app on it. A browser handed a custom scheme it does not know shows
-    /// a blank page, so the confirmation would work and look broken.
+    /// An https URL, not the scheme above. Mail clients treat an unknown
+    /// scheme poorly: some will not linkify it at all, and scanners that
+    /// prefetch links will not follow it. So the link is ordinary https and
+    /// the far end redirects into the app.
     ///
-    /// This page forwards into the app when the app is there, and explains
-    /// itself when it is not. It has to be on the project's allow list under
-    /// Authentication > URL Configuration, or Supabase ignores it and falls
-    /// back to the Site URL.
+    /// It was briefly a styled page that explained itself to anyone opening
+    /// the link away from their phone. Supabase does not allow that: it
+    /// rewrites text/html to text/plain on the default function URL unless
+    /// the project has a custom domain, which is a paid add-on. So it is a
+    /// bare 303 now, and a desktop browser gets its own "no app found" error.
+    ///
+    /// It has to be on the project's allow list under Authentication > URL
+    /// Configuration, with a trailing ** so the query string survives, or
+    /// Supabase ignores it and falls back to the Site URL.
     static let authCallback = url.appendingPathComponent("functions/v1/auth-landing")
 
     /// Which errand the link is running.
     ///
     /// Supabase sends the same shaped redirect either way and does not say
-    /// which it was, so the landing page cannot tell a first time
-    /// confirmation from someone signing back in. It said "email confirmed"
-    /// to both, which is wrong half the time and confusing exactly when
-    /// somebody is already unsure whether it worked.
+    /// which it was, so nothing downstream can tell a first time confirmation
+    /// from someone signing back in. The page that used to live at the
+    /// callback said "email confirmed" to both, which is wrong half the time
+    /// and confusing exactly when somebody is already unsure whether it
+    /// worked.
     ///
     /// We own redirectTo, so the answer goes in it. Supabase appends its own
     /// parameters and leaves ours alone.
+    ///
+    /// Nothing reads this at the moment, because the callback is a redirect
+    /// with no copy to get wrong. It is still sent, and still allow listed,
+    /// so that a real page can be put back without touching the app.
     enum AuthFlow: String {
         case confirm    // attaching an email for the first time
         case login      // getting back into an account

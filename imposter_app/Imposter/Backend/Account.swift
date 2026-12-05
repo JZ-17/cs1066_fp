@@ -396,8 +396,8 @@ final class Account {
     func handleCallback(_ url: URL) async {
         guard let client = Supa.client else { return }
         // The app's own scheme, not the redirect. Those are two different
-        // URLs now: Supabase redirects to an https landing page, and that
-        // page is what sends this scheme back in.
+        // URLs now: Supabase redirects to an https endpoint of ours, and that
+        // endpoint is what redirects this scheme back in.
         guard url.scheme == SupabaseConfig.appCallback.scheme else { return }
 
         if let session = try? await client.auth.session(from: url) {

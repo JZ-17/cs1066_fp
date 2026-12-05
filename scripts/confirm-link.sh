@@ -8,7 +8,7 @@
 #      exchange.
 #   2. The link ends by redirecting to edu.harvard.cs1066.imposter://, and a
 #      desktop browser has nothing registered for that scheme. Hence the
-#      blank page.
+#      error page.
 #
 # On a real phone neither applies: the email is opened on the same device that
 # holds the verifier, and iOS knows the scheme. This is only for the simulator.
@@ -30,11 +30,11 @@ fi
 #
 #   the google.com/url?q=... wrapper Gmail puts around links
 #   the supabase .../auth/v1/verify?token=... link from the email
-#   the .../functions/v1/auth-landing?code=... page it redirects to
+#   the .../functions/v1/auth-landing?code=... hop it passes through
 #
-# The last one is the interesting case. Opening the landing page in the
-# simulator works, because Safari there forwards into the app, but going
-# straight to the app skips a hop and a redirect that can only be spent once.
+# The last one is the interesting case. That hop is a bare 303 into the app
+# scheme, so the simulator's Safari would follow it correctly on its own, but
+# going straight to the app saves a round trip on a code that is good once.
 URL=$(python3 -c '
 import sys, urllib.parse as u
 raw = sys.argv[1].strip()
@@ -45,8 +45,8 @@ if parts.netloc.endswith("google.com") and parts.path == "/url":
     raw = u.parse_qs(parts.query).get("q", [""])[0] or raw
     parts = u.urlparse(raw)
 
-# Already on the landing page: take the deep link straight out of it rather
-# than loading the page again. A PKCE code is good once.
+# Already at the redirect hop: build the deep link from its query rather than
+# asking the server to redirect us again. A PKCE code is good once.
 if parts.path.endswith("/auth-landing"):
     raw = "edu.harvard.cs1066.imposter://auth-callback?" + parts.query
 
@@ -65,4 +65,4 @@ fi
 echo "device: $DEVICE"
 echo "url:    ${URL:0:90}..."
 xcrun simctl openurl "$DEVICE" "$URL"
-echo "Opened. Safari on the simulator should bounce it into the app."
+echo "Opened. If that was a verify link, Safari will bounce it into the app."
