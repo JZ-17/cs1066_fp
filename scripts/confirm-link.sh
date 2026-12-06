@@ -63,6 +63,10 @@ if [ -z "$DEVICE" ]; then
 fi
 
 echo "device: $DEVICE"
-echo "url:    ${URL:0:90}..."
+# Printed whole, deliberately. This used to be elided to 90 characters, which
+# reads as a URL and is not one: pasted into a browser it loses type= and the
+# server answers "Verify requires a verification type", which looks like the
+# link is broken when the link is fine.
+echo "url:    $URL"
 xcrun simctl openurl "$DEVICE" "$URL"
 echo "Opened. If that was a verify link, Safari will bounce it into the app."
