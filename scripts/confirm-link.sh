@@ -1,17 +1,16 @@
 #!/bin/bash
-# Hand a Supabase confirmation link to the simulator.
+# Hand a Supabase sign-in or confirmation link to the simulator.
 #
 # Clicking it on a Mac cannot work, for two separate reasons:
 #
 #   1. The token is PKCE. The matching code verifier was generated inside the
-#      app and never left the device, so only that device can complete the
-#      exchange.
-#   2. The link ends by redirecting to edu.harvard.cs1066.imposter://, and a
-#      desktop browser has nothing registered for that scheme. Hence the
-#      error page.
+#      app and never left the device, so only that device can finish the
+#      exchange. A browser on the Mac does not have it.
+#   2. The chain ends at edu.harvard.cs1066.imposter://, and a desktop
+#      browser has nothing registered for that scheme.
 #
-# On a real phone neither applies: the email is opened on the same device that
-# holds the verifier, and iOS knows the scheme. This is only for the simulator.
+# On a real phone neither applies: the mail is read on the device that holds
+# the verifier, and iOS knows the scheme. This is only for the simulator.
 #
 #   ./scripts/confirm-link.sh "<paste the link from the email>"
 #
@@ -20,9 +19,11 @@
 
 set -euo pipefail
 
+APP_SCHEME="edu.harvard.cs1066.imposter://"
+
 RAW="${1:-}"
 if [ -z "$RAW" ]; then
-    echo "usage: $0 \"<confirmation link>\"" >&2
+    echo "usage: $0 \"<sign-in link>\"" >&2
     exit 1
 fi
 
@@ -31,10 +32,6 @@ fi
 #   the google.com/url?q=... wrapper Gmail puts around links
 #   the supabase .../auth/v1/verify?token=... link from the email
 #   the .../functions/v1/auth-landing?code=... hop it passes through
-#
-# The last one is the interesting case. That hop is a bare 303 into the app
-# scheme, so the simulator's Safari would follow it correctly on its own, but
-# going straight to the app saves a round trip on a code that is good once.
 URL=$(python3 -c '
 import sys, urllib.parse as u
 raw = sys.argv[1].strip()
@@ -53,20 +50,64 @@ if parts.path.endswith("/auth-landing"):
 print(raw)
 ' "$RAW")
 
-DEVICE=$(xcrun simctl list devices | awk '/\(Booted\)/ {match($0, /\(([0-9A-F-]{36})\)/, m); print m[1]; exit}' 2>/dev/null || true)
-if [ -z "$DEVICE" ]; then
-    DEVICE=$(xcrun simctl list devices | grep Booted | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
-fi
+# Follow the redirects here rather than letting the simulator's Safari do it.
+#
+# Safari does work, but it ends by asking "Open in Imposter?", and answering
+# that needs a visible simulator window. There is not always one: a device
+# booted by simctl has no GUI unless Simulator.app is installed and running.
+# Resolving the chain ourselves means the app is handed its deep link
+# directly and nothing has to be clicked.
+#
+# This spends the token, exactly as Safari would have. It is good once either
+# way, so there is nothing to be careful about beyond not running it twice.
+case "$URL" in
+    http://*|https://*)
+        hop=0
+        while [ "$hop" -lt 5 ]; do
+            LOC=$(curl -sS -o /dev/null -D - "$URL" \
+                  | awk 'tolower($1) == "location:" { print $2 }' \
+                  | tr -d '\r')
+            if [ -z "$LOC" ]; then
+                echo "No redirect from:" >&2
+                echo "  $URL" >&2
+                echo "The server answered with a body instead. Run it again" >&2
+                echo "with curl to read what it said." >&2
+                exit 1
+            fi
+            URL="$LOC"
+            case "$URL" in "$APP_SCHEME"*) break ;; esac
+            hop=$((hop + 1))
+        done
+        case "$URL" in
+            "$APP_SCHEME"*) ;;
+            *) echo "Redirects never reached $APP_SCHEME; stopped at:" >&2
+               echo "  $URL" >&2
+               exit 1 ;;
+        esac
+        ;;
+esac
+
+# Supabase reports a dead link by putting the reason in the query rather than
+# by failing, so say so here instead of letting the app shrug.
+case "$URL" in
+    *error=*|*error_code=*)
+        echo "That link did not verify. Supabase sent back:" >&2
+        echo "  $URL" >&2
+        echo "Ask the app for a new one. They are good once, and expire." >&2
+        exit 1 ;;
+esac
+
+DEVICE=$(xcrun simctl list devices | grep Booted | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
 if [ -z "$DEVICE" ]; then
     echo "No booted simulator. Start one first." >&2
     exit 1
 fi
 
 echo "device: $DEVICE"
-# Printed whole, deliberately. This used to be elided to 90 characters, which
-# reads as a URL and is not one: pasted into a browser it loses type= and the
-# server answers "Verify requires a verification type", which looks like the
-# link is broken when the link is fine.
+# Printed whole, deliberately. An elided form reads as a URL and is not one:
+# pasted into a browser it loses type= and the server answers "Verify
+# requires a verification type", which looks like the link is broken when the
+# link is fine.
 echo "url:    $URL"
 xcrun simctl openurl "$DEVICE" "$URL"
-echo "Opened. If that was a verify link, Safari will bounce it into the app."
+echo "Handed to the app. Check Profile."
