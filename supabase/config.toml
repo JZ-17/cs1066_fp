@@ -247,15 +247,34 @@ otp_length = 8
 # Number of seconds before the email OTP expires (defaults to 1 hour).
 otp_expiry = 3600
 
-# Use a production-ready SMTP server
+# Who actually sends the mail.
+#
+# Supabase's built-in sender is throttled to a handful of messages an hour and
+# is documented as not for production. It also refuses to let you edit any
+# email template until a real SMTP server is configured, which is why the log
+# in email below could not carry a code and had to rely on a link instead.
+#
+# Resend's free tier is 3,000 messages a month, 100 a day, 2 requests a
+# second. The catch while no domain is verified: it will only deliver to the
+# address on the Resend account itself and answers 403 for anyone else. That
+# is enough to finish testing and to demo, and not enough to ship. Verifying
+# a domain lifts it, and is free once you own the domain.
+#
+# The key is a secret and does not belong in this file or in git. Put it in
+# the shell before pushing:
+#
+#   export RESEND_API_KEY="re_..."
+#   supabase config diff          # read it, every time
+#   supabase config push
+#
 # [auth.email.smtp]
 # enabled = true
-# host = "smtp.sendgrid.net"
+# host = "smtp.resend.com"
 # port = 587
-# user = "apikey"
-# pass = "env(SENDGRID_API_KEY)"
-# admin_email = "admin@email.com"
-# sender_name = "Admin"
+# user = "resend"
+# pass = "env(RESEND_API_KEY)"
+# admin_email = "onboarding@resend.dev"   # swap for you@yourdomain once verified
+# sender_name = "Imposter"
 
 # Uncomment to customize email template
 # [auth.email.template.invite]
